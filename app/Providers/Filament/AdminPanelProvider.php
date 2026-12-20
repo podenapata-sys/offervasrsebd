@@ -29,9 +29,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Offer Verse BD')
-            ->brandLogo(asset('images/logo-256.webp'))
+            ->brandLogo(asset('images/logo2-256.webp'))
             ->brandLogoHeight('3rem')
-            ->favicon(asset('images/favicon.png'))
+            ->favicon(asset('images/favicon2.png'))
             ->colors([
                 'primary' => Color::hex('#1597d1'),
                 'gray' => Color::Slate,

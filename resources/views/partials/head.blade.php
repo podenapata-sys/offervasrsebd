@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#08273f">
 <meta property="og:site_name" content="{{ $settings['site_name'] }}">
 <meta property="og:title" content="{{ $title ?? $settings['site_name'] }}">
-<meta property="og:image" content="{{ $ogImage ?? asset('images/logo-512.png') }}">
-<link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
-<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+<meta property="og:image" content="{{ $ogImage ?? asset('images/logo2-512.png') }}">
+<link rel="icon" type="image/png" href="{{ asset('images/favicon2.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon2.png') }}">
 <link rel="preload" href="{{ asset('vendor/fonts/hind-siliguri-bengali-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('vendor/fonts/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">

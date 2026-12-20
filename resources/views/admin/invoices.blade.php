@@ -34,7 +34,7 @@
 @foreach ($orders as $o)
     <div class="inv">
         <div class="head">
-            <div class="brand"><img src="{{ asset('images/logo-256.webp') }}" alt=""><div><b>{{ $settings['site_name'] }}</b><span>{{ $settings['phone'] }} · {{ $settings['address'] }}</span></div></div>
+            <div class="brand"><img src="{{ asset('images/logo2-256.webp') }}" alt=""><div><b>{{ $settings['site_name'] }}</b><span>{{ $settings['phone'] }} · {{ $settings['address'] }}</span></div></div>
             <div class="num">INVOICE<br><b>{{ $o->order_number }}</b><br><span>{{ $o->created_at->format('d M Y') }}</span></div>
         </div>
         <div class="cols">

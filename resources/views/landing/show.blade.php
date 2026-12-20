@@ -41,7 +41,7 @@
 <header class="lp-header">
     <div class="container-lg d-flex align-items-center justify-content-between py-2">
         <a href="{{ route('home') }}" class="d-flex align-items-center gap-2" aria-label="{{ $settings['site_name'] }}">
-            <img src="{{ asset('images/logo-256.webp') }}" alt="{{ $settings['site_name'] }}" width="48" height="48">
+            <img src="{{ asset('images/logo2-256.webp') }}" alt="{{ $settings['site_name'] }}" width="48" height="48">
         </a>
         <a href="tel:{{ $settings['phone'] }}" class="lp-btn-call-pill"><i class="bi bi-telephone-fill"></i> কল করুন</a>
     </div>
@@ -332,7 +332,7 @@
 </section>
 
 <footer class="lp-footer text-center">
-    <img src="{{ asset('images/logo-256.webp') }}" alt="" width="52" height="52" class="mb-2">
+    <img src="{{ asset('images/logo2-256.webp') }}" alt="" width="52" height="52" class="mb-2">
     <div class="fw-bold">{{ $settings['site_name'] }}</div>
     <div class="small">{{ $settings['address'] }} · <a href="tel:{{ $settings['phone'] }}" class="font-en">{{ $settings['phone'] }}</a></div>
     @if ($settings['facebook_url'])<div class="small mt-1"><a href="{{ $settings['facebook_url'] }}" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook</a></div>@endif

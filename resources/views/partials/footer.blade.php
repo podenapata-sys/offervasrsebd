@@ -3,7 +3,7 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <img class="logo-badge" src="{{ asset('images/logo-256.webp') }}" alt="{{ $settings['site_name'] }}" width="84" height="84">
+                    <img class="logo-badge" src="{{ asset('images/logo2-256.webp') }}" alt="{{ $settings['site_name'] }}" width="84" height="84">
                     <div>
                         <div class="h5 text-white mb-0 font-en fw-bold">{{ $settings['site_name'] }}</div>
                         <small class="font-en">{{ $settings['tagline'] }}</small>
