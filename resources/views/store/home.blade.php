@@ -15,7 +15,7 @@
             <div class="carousel-inner">
                 @foreach ($banners as $b)
                     <div class="carousel-item {{ $loop->first ? 'active' : '' }}" data-bs-interval="5000">
-                        <a href="{{ $b->link ?: '#' }}">
+                        <a href="{{ $b->link ? (str_starts_with($b->link, 'http') ? $b->link : url($b->link)) : '#' }}">
                             <picture>
                                 <source media="(max-width: 575.98px)" srcset="{{ $b->mobile_image_url }}">
                                 <img src="{{ $b->image_url }}" alt="{{ $b->title }}" @if(! $loop->first) loading="lazy" @endif width="1600" height="560">
@@ -34,7 +34,9 @@
         <div class="item"><i class="bi bi-patch-check-fill"></i><div><b>যেমন দেখবেন</b><small>তেমনই পাবেন</small></div></div>
     </div>
 
-    @if ($hotDeals->isNotEmpty())
+    {{-- With a small line-up, show every product once instead of repeating them in three sections --}}
+    @php($bigCatalog = $products->total() > 8)
+    @if ($bigCatalog && $hotDeals->isNotEmpty())
         <section class="mt-4">
             <div class="ov-section-head">
                 <div><h2>🔥 হট ডিল</h2><p>সীমিত সময়ের সেরা অফার</p></div>
@@ -48,7 +50,7 @@
         </section>
     @endif
 
-    @if ($featured->isNotEmpty())
+    @if ($bigCatalog && $featured->isNotEmpty())
         <section class="mt-5">
             <div class="ov-section-head">
                 <div><h2>আপনার জন্য নির্বাচিত</h2><p>আমাদের সেরা ও জনপ্রিয় পণ্য</p></div>

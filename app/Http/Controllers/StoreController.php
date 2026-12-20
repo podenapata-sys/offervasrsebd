@@ -106,7 +106,7 @@ class StoreController extends Controller
     public function sitemap(): Response
     {
         $urls = collect([route('home'), route('products'), route('hot-deals')])
-            ->merge(Category::active()->get()->map(fn ($c) => route('category.show', $c)))
+            ->merge(Category::active()->withLiveProducts()->get()->map(fn ($c) => route('category.show', $c)))
             ->merge(Product::active()->get(['slug'])->map(fn ($p) => route('product.show', $p)))
             ->merge(Page::where('is_active', true)->get(['slug'])->map(fn ($p) => route('page.show', $p)));
 

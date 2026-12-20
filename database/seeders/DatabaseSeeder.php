@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ContentSeeder::class,
             CatalogSeeder::class,
+            LineupSeeder::class,
         ]);
     }
 }

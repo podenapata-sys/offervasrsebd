@@ -32,4 +32,12 @@ class Category extends Model
     {
         return $q->where('is_active', true);
     }
+
+    /** Only categories that have something to sell (directly or in a sub-category). */
+    public function scopeWithLiveProducts(Builder $q): Builder
+    {
+        $live = fn ($p) => $p->where('is_active', true);
+
+        return $q->where(fn ($q) => $q->whereHas('products', $live)->orWhereHas('children.products', $live));
+    }
 }

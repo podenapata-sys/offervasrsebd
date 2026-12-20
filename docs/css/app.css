@@ -65,7 +65,7 @@ img { max-width: 100%; }
 .ov-catnav a.hot { color: var(--ov-cyan); }
 
 /* Banners */
-.ov-hero .carousel-item img { width: 100%; aspect-ratio: 1600/560; object-fit: cover; border-radius: var(--ov-radius); }
+.ov-hero .carousel-item img { width: 100%; height: auto; aspect-ratio: 1600/560; object-fit: cover; border-radius: var(--ov-radius); }
 .ov-hero .carousel-indicators [data-bs-target] { width: 10px; height: 10px; border-radius: 50%; }
 @media (max-width: 575.98px) { .ov-hero .carousel-item img { border-radius: 10px; } }
 

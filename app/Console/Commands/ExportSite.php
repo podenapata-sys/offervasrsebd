@@ -83,7 +83,7 @@ class ExportSite extends Command
     private function exportPages(string $site): void
     {
         $paths = ['/', '/products', '/hot-deals', '/sitemap.xml'];
-        foreach (Category::active()->get() as $c) {
+        foreach (Category::active()->withLiveProducts()->get() as $c) {
             $paths[] = '/category/'.$c->slug;
         }
         foreach (Product::active()->get() as $p) {
