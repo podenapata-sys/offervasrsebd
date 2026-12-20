@@ -51,10 +51,11 @@
 <section class="lp-cover">
     <div class="container-lg">
         @if ($product->lp_cover)
+            @php $ver = fn ($f) => ($path = \Illuminate\Support\Facades\Storage::disk('public')->path($f)) && is_file($path) ? '?v=' . substr(md5_file($path), 0, 8) : ''; @endphp
             <div class="lp-cover-photo">
                 <picture>
-                    @if ($product->lp_cover_mobile)<source media="(max-width: 767.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}">@endif
-                    <img src="{{ \App\Models\Product::url($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="780">
+                    @if ($product->lp_cover_mobile)<source media="(max-width: 767.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}{{ $ver($product->lp_cover_mobile) }}">@endif
+                    <img src="{{ \App\Models\Product::url($product->lp_cover) }}{{ $ver($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="780">
                 </picture>
                 @if ($product->lp_cover_text)
                     <div class="lp-cover-text">
