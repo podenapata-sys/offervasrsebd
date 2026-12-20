@@ -104,6 +104,12 @@ class ProductResource extends Resource
                 Forms\Components\Tabs\Tab::make('Landing page')->icon('heroicon-o-megaphone')->schema([
                     Forms\Components\Placeholder::make('lp_link')->label('Landing page URL (use this in Facebook ads)')
                         ->content(fn (?Product $record) => $record?->exists ? url('/lp/'.$record->slug) : 'Save the product first.'),
+                    Forms\Components\FileUpload::make('lp_cover')->label('Cover banner (top of the landing page)')
+                        ->image()->imageEditor()->directory('covers')->maxSize(3072)
+                        ->helperText('Wide, 1600 × 600 px. Without one, a branded cover with the product name is shown.'),
+                    Forms\Components\FileUpload::make('lp_cover_mobile')->label('Cover banner for phones (optional)')
+                        ->image()->imageEditor()->directory('covers')->maxSize(3072)
+                        ->helperText('1080 × 720 px. Phones use the wide cover when this is empty.'),
                     Forms\Components\Toggle::make('lp_enabled')->label('Landing page ready')
                         ->helperText('Marks the product as ad-ready in the product list. The page works for every product either way.'),
                     Forms\Components\TextInput::make('lp_headline')->label('Headline')->placeholder('Defaults to the product name'),

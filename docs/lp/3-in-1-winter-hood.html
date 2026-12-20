@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="csrf-token" content="MrV6GB0teSv0B2v6fa7QHs7NhsDox6Nd9FBBxEOw">
+<meta name="csrf-token" content="7QlXNF9lEkTtbC49c4vgjG9o1XW69rlchcMsC0BP">
 <title>3-in-1 Winter Hood – Offer Verse BD</title>
 <meta name="description" content="মাস্ক + হুড + স্কার্ফ – সব একসাথে। শীতের ঠান্ডা বাতাসে মাথা, কান, মুখ ও ঘাড় থাকবে সম্পূর্ণ উষ্ণ। বাইক চালানো, সকালে হাঁটা বা অফিস যাতায়াতে পারফেক্ট।">
 <meta name="theme-color" content="#08273f">
@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="https://podenapata-sys.github.io/offervasrsebd/css/app.css?v=1797767239">
 <script>window.ovTrack = function (event, data) { try { if (window.fbq) fbq('track', event, data || {}); (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: event }, data || {})); } catch (e) {} };</script>
 <script>window.OV = {"base":"https://podenapata-sys.github.io/offervasrsebd","phone":"01XXXXXXXXX"};</script>
-<script src="https://podenapata-sys.github.io/offervasrsebd/js/config.js?v=1797769642"></script>
+<script src="https://podenapata-sys.github.io/offervasrsebd/js/config.js?v=1797769988"></script>
 <script src="https://podenapata-sys.github.io/offervasrsebd/js/store.js?v=1797769641" defer></script>
-    <link rel="stylesheet" href="https://podenapata-sys.github.io/offervasrsebd/css/landing.css?v=1797769120">
+    <link rel="stylesheet" href="https://podenapata-sys.github.io/offervasrsebd/css/landing.css?v=1797769972">
 </head>
 <body class="lp">
 
@@ -40,18 +40,33 @@
 </header>
 
 
+<section class="lp-cover">
+    <div class="container-lg">
+                    <div class="lp-cover-art">
+                <div class="txt">
+                    <span class="tag"><i class="bi bi-fire"></i> আজকের স্পেশাল অফার</span>
+                    <div class="h">3-in-1 Winter Hood</div>
+                    <div class="sub">
+                        <span>মাত্র <b class="font-en">৳390</b> থেকে</span>
+                        <span><i class="bi bi-truck"></i> ২টা নিলে ফ্রি ডেলিভারি</span>                        <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
+                    </div>
+                </div>
+                <span class="b1"></span><span class="b2"></span><span class="b3"></span>
+            </div>
+            </div>
+</section>
+
+
 <section class="lp-hero" id="order">
     <div class="container-lg">
         <form method="post" action="https://podenapata-sys.github.io/offervasrsebd/lp/3-in-1-winter-hood/order" id="lp-form" autocomplete="off" data-ov-order="207">
-            <input type="hidden" name="_token" value="MrV6GB0teSv0B2v6fa7QHs7NhsDox6Nd9FBBxEOw" autocomplete="off">            <input type="hidden" name="qty" value="1">
+            <input type="hidden" name="_token" value="7QlXNF9lEkTtbC49c4vgjG9o1XW69rlchcMsC0BP" autocomplete="off">            <input type="hidden" name="qty" value="1">
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">
             <div class="row g-4 align-items-start">
                 <div class="col-lg-6">
-                    <div class="lp-hero-img">
-                        <img src="https://podenapata-sys.github.io/offervasrsebd/images/placeholder.svg" alt="3-in-1 Winter Hood (মাস্ক + হুড + স্কার্ফ)" width="700" height="700">
-                        <span class="chip c1">❄️ শীতে উষ্ণ আরাম</span>
-                        <span class="chip c2">💙 ক্যাশ অন ডেলিভারি</span>
-                    </div>
+                                        <div class="lp-hero-img lp-photos">
+                        <div class="main"><img id="lp-main-img" src="https://podenapata-sys.github.io/offervasrsebd/images/placeholder.svg" alt="3-in-1 Winter Hood (মাস্ক + হুড + স্কার্ফ)" width="700" height="700"></div>
+                                            </div>
                 </div>
 
                 <div class="col-lg-6">
@@ -414,6 +429,11 @@ ovTrack('ViewContent', { content_ids: ['207'], content_name: "3-in-1 Winter Hood
     form.addEventListener('focusin', () => { if (!tracked) { tracked = true; ovTrack('InitiateCheckout', { value: recalc(), currency: 'BDT', content_ids: ['207'] }); } });
         form.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => document.getElementById('ov-trx')?.classList.toggle('d-none', r.value === 'cod')));
     fitColors(); recalc();
+    // Photo gallery thumbnails
+    document.querySelectorAll('.lp-photos .thumbs button').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('lp-main-img').src = b.dataset.src;
+        document.querySelectorAll('.lp-photos .thumbs button').forEach(x => x.classList.toggle('active', x === b));
+    }));
     // Browsers may restore an earlier choice after load or on Back: re-sync then
     window.addEventListener('pageshow', () => { fitColors(); recalc(); });
     setTimeout(() => { fitColors(); recalc(); }, 0);

@@ -47,7 +47,32 @@
     </div>
 </header>
 
-{{-- HERO: product intro + package & colour picker --}}
+{{-- COVER BANNER --}}
+<section class="lp-cover">
+    <div class="container-lg">
+        @if ($product->lp_cover)
+            <picture>
+                @if ($product->lp_cover_mobile)<source media="(max-width: 575.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}">@endif
+                <img src="{{ \App\Models\Product::url($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="600">
+            </picture>
+        @else
+            <div class="lp-cover-art">
+                <div class="txt">
+                    <span class="tag"><i class="bi bi-fire"></i> আজকের স্পেশাল অফার</span>
+                    <div class="h">{{ $product->lp_headline ?: $product->name }}</div>
+                    <div class="sub">
+                        <span>মাত্র <b class="font-en">৳{{ number_format($cheapest->price) }}</b> থেকে</span>
+                        @if ($freeQty > 1)<span><i class="bi bi-truck"></i> {{ $freeQty === 2 ? '২' : $freeQty }}টা নিলে ফ্রি ডেলিভারি</span>@endif
+                        <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
+                    </div>
+                </div>
+                <span class="b1"></span><span class="b2"></span><span class="b3"></span>
+            </div>
+        @endif
+    </div>
+</section>
+
+{{-- HERO: product photos + package & colour picker --}}
 <section class="lp-hero" id="order">
     <div class="container-lg">
         <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" autocomplete="off" data-ov-order="{{ $product->id }}">
@@ -56,10 +81,16 @@
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">
             <div class="row g-4 align-items-start">
                 <div class="col-lg-6">
-                    <div class="lp-hero-img">
-                        <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="700" height="700">
-                        <span class="chip c1">❄️ শীতে উষ্ণ আরাম</span>
-                        <span class="chip c2">💙 ক্যাশ অন ডেলিভারি</span>
+                    @php($photos = $product->gallery_urls)
+                    <div class="lp-hero-img lp-photos">
+                        <div class="main"><img id="lp-main-img" src="{{ $photos[0] }}" alt="{{ $product->name }}" width="700" height="700"></div>
+                        @if (count($photos) > 1)
+                            <div class="thumbs">
+                                @foreach ($photos as $url)
+                                    <button type="button" class="{{ $loop->first ? 'active' : '' }}" data-src="{{ $url }}" aria-label="ছবি {{ $loop->iteration }}"><img src="{{ $url }}" alt="" loading="lazy" width="80" height="80"></button>
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -226,15 +257,6 @@
     </section>
 @endif
 
-@if (count($product->gallery_urls) > 2)
-    <section class="lp-section pt-0">
-        <div class="container-lg">
-            <div class="lp-gallery">
-                @foreach (array_slice($product->gallery_urls, 1) as $url)<img src="{{ $url }}" alt="" loading="lazy">@endforeach
-            </div>
-        </div>
-    </section>
-@endif
 
 @if ($product->video_url && ($embed = video_embed_url($product->video_url)))
     <section class="lp-section pt-0">
@@ -370,6 +392,11 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
     @endunless
     form.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => document.getElementById('ov-trx')?.classList.toggle('d-none', r.value === 'cod')));
     fitColors(); recalc();
+    // Photo gallery thumbnails
+    document.querySelectorAll('.lp-photos .thumbs button').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('lp-main-img').src = b.dataset.src;
+        document.querySelectorAll('.lp-photos .thumbs button').forEach(x => x.classList.toggle('active', x === b));
+    }));
     // Browsers may restore an earlier choice after load or on Back: re-sync then
     window.addEventListener('pageshow', () => { fitColors(); recalc(); });
     setTimeout(() => { fitColors(); recalc(); }, 0);
