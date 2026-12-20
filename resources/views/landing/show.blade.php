@@ -50,40 +50,29 @@
 {{-- HERO: product intro + package & colour picker --}}
 <section class="lp-hero" id="order">
     <div class="container-lg">
-        <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" data-ov-order="{{ $product->id }}">
+        <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" autocomplete="off" data-ov-order="{{ $product->id }}">
             @csrf
             <input type="hidden" name="qty" value="1">
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">
             <div class="row g-4 align-items-start">
                 <div class="col-lg-6">
-                    <span class="lp-pill"><i class="bi bi-patch-check-fill"></i> ১০০% গ্যারান্টি · ক্যাশ অন ডেলিভারি</span>
-                    <h1 class="lp-title">{{ $product->lp_headline ?: $product->name }}</h1>
-                    @if ($product->lp_subheadline)<p class="lp-lead">{{ $product->lp_subheadline }}</p>@endif
-                    <div class="lp-price font-en">
-                        <span class="now">৳{{ number_format($cheapest->price) }}</span>
-                        @if ($cheapest->old_price > $cheapest->price)
-                            <span class="was">৳{{ number_format($cheapest->old_price) }}</span>
-                            <span class="off">৳{{ number_format($cheapest->old_price - $cheapest->price) }} সাশ্রয়</span>
-                        @endif
-                    </div>
-                    @if ($bullets)
-                        <ul class="lp-bullets mt-3 d-none d-lg-grid">
-                            @foreach ($bullets as $b)<li>{{ $b }}</li>@endforeach
-                        </ul>
-                    @endif
-                    <div class="lp-mini-trust">
-                        <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
-                        <span><i class="bi bi-truck"></i> ২টা বা বেশি নিলে ফ্রি ডেলিভারি</span>
-                        <span><i class="bi bi-arrow-repeat"></i> ৭ দিনে রিটার্ন</span>
-                    </div>
-                    <div class="d-none d-lg-flex gap-2 mt-4">
-                        <a href="tel:{{ $settings['phone'] }}" class="lp-btn-call"><i class="bi bi-telephone-fill"></i> কল করে অর্ডার</a>
-                        @if ($settings['whatsapp'])<a href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি অর্ডার করতে চাই: '.$product->name) }}" class="lp-btn-wa" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>@endif
+                    <div class="lp-hero-img">
+                        <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="700" height="700">
+                        <span class="chip c1">❄️ শীতে উষ্ণ আরাম</span>
+                        <span class="chip c2">💙 ক্যাশ অন ডেলিভারি</span>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
                     <div class="lp-order lp-pick">
+                        <h1 class="lp-pick-title">{{ $product->lp_headline ?: $product->name }}</h1>
+                        <div class="lp-price font-en mt-0 mb-3">
+                            <span class="now">৳{{ number_format($cheapest->price) }}</span>
+                            @if ($cheapest->old_price > $cheapest->price)
+                                <span class="was">৳{{ number_format($cheapest->old_price) }}</span>
+                                <span class="off">৳{{ number_format($cheapest->old_price - $cheapest->price) }} সাশ্রয়</span>
+                            @endif
+                        </div>
                         <div class="lp-step"><span>১</span> প্যাকেজ বেছে নিন</div>
                         <div class="d-grid gap-3 lp-offers">
                             @foreach ($offers as $o)
@@ -155,6 +144,32 @@
                 </div>
             </div>
         </form>
+    </div>
+</section>
+
+{{-- ABOUT THE PRODUCT --}}
+<section class="lp-section pb-0">
+    <div class="container-lg">
+        <div class="lp-intro">
+                    <span class="lp-pill"><i class="bi bi-patch-check-fill"></i> ১০০% গ্যারান্টি · ক্যাশ অন ডেলিভারি</span>
+                    <h2 class="lp-title">{{ $product->lp_headline ?: $product->name }}</h2>
+                    @if ($product->lp_subheadline)<p class="lp-lead">{{ $product->lp_subheadline }}</p>@endif
+                    @if ($bullets)
+                        <ul class="lp-bullets mt-3">
+                            @foreach ($bullets as $b)<li>{{ $b }}</li>@endforeach
+                        </ul>
+                    @endif
+                    <div class="lp-mini-trust">
+                        <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
+                        <span><i class="bi bi-truck"></i> ২টা বা বেশি নিলে ফ্রি ডেলিভারি</span>
+                        <span><i class="bi bi-arrow-repeat"></i> ৭ দিনে রিটার্ন</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a href="tel:{{ $settings['phone'] }}" class="lp-btn-call"><i class="bi bi-telephone-fill"></i> কল করে অর্ডার</a>
+                        @if ($settings['whatsapp'])<a href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি অর্ডার করতে চাই: '.$product->name) }}" class="lp-btn-wa" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>@endif
+                    </div>
+
+        </div>
     </div>
 </section>
 
@@ -355,6 +370,9 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
     @endunless
     form.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => document.getElementById('ov-trx')?.classList.toggle('d-none', r.value === 'cod')));
     fitColors(); recalc();
+    // Browsers may restore an earlier choice after load or on Back: re-sync then
+    window.addEventListener('pageshow', () => { fitColors(); recalc(); });
+    setTimeout(() => { fitColors(); recalc(); }, 0);
     // Daily countdown to midnight (Dhaka time) for "today's offer"
     const cd = document.querySelector('[data-countdown]');
     if (cd) {

@@ -180,3 +180,13 @@
 .lp-color .nm { flex: 1; font-weight: 600; }
 .lp-color .lp-qty button:disabled { opacity: .35; }
 .lp-color .lp-qty button[data-c="1"] { color: #fff; background-image: var(--lp-gloss), var(--lp-grad); border-radius: 50%; width: 30px; height: 30px; margin: 3px; display: grid; place-items: center; font-size: .9rem; }
+
+/* hero: photo left, picker right */
+.lp-pick-title { font-family: Poppins, 'Hind Siliguri', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.2; margin: 0 0 .5rem;
+    background: linear-gradient(135deg, #062a47 0%, #0c58a8 55%, #1c95e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lp-pick .lp-price .now { font-size: 2rem; }
+@media (min-width: 992px) { .lp-hero .lp-hero-img { position: sticky; top: 90px; } }
+@media (max-width: 991.98px) { .lp-hero .lp-hero-img { max-width: 420px; } }
+.lp-intro { background: linear-gradient(180deg, #ffffff 0%, #f6fcff 100%); border: 1px solid #d4eef9; border-radius: 24px; padding: 1.75rem; box-shadow: 0 16px 40px rgba(12, 88, 168, .08); }
+.lp-intro .lp-title { margin-top: .75rem; }
+@media (max-width: 575.98px) { .lp-intro { padding: 1.1rem; border-radius: 18px; } }
