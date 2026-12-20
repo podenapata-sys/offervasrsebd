@@ -115,6 +115,9 @@ class ProductResource extends Resource
                         ->helperText('1080 × 720 px. Phones use the wide cover when this is empty.'),
                     Forms\Components\Toggle::make('lp_cover_text')->label('Write the product name and offer on the cover')->default(true)
                         ->helperText('For covers with empty space on the left. Turn off if your cover image already has text.'),
+                    Forms\Components\FileUpload::make('lp_spec_image')->label('Specification section photo (optional)')
+                        ->image()->imageEditor()->directory('specs')->maxSize(3072)
+                        ->helperText('Portrait, 1080 × 1350 px works best. Without one, the second gallery photo is shown.'),
                     Forms\Components\Toggle::make('lp_enabled')->label('Landing page ready')
                         ->helperText('Marks the product as ad-ready in the product list. The page works for every product either way.'),
                     Forms\Components\TextInput::make('lp_headline')->label('Headline')->placeholder('Defaults to the product name'),

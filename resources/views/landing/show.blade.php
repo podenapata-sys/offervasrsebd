@@ -255,7 +255,12 @@
                 <div class="row g-4 align-items-center">
                     @if ($product->image)
                         <div class="col-md-5">
-                            <div class="lp-specs-img"><img src="{{ $product->gallery_urls[1] ?? $product->image_url }}" alt="{{ $product->name }}" loading="lazy"></div>
+                            @if ($product->lp_spec_image)
+                                @php($specPath = \Illuminate\Support\Facades\Storage::disk('public')->path($product->lp_spec_image))
+                                <div class="lp-specs-img is-photo"><img src="{{ \App\Models\Product::url($product->lp_spec_image) }}{{ is_file($specPath) ? '?v=' . substr(md5_file($specPath), 0, 8) : '' }}" alt="{{ $product->name }}" loading="lazy"></div>
+                            @else
+                                <div class="lp-specs-img"><img src="{{ $product->gallery_urls[1] ?? $product->image_url }}" alt="{{ $product->name }}" loading="lazy"></div>
+                            @endif
                         </div>
                     @endif
                     <div class="{{ $product->image ? 'col-md-7' : 'col-lg-10 mx-auto' }}">

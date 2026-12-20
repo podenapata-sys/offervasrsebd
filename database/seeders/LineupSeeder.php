@@ -43,6 +43,7 @@ class LineupSeeder extends Seeder
                 'lp_cover' => $this->image('catbag-cover.webp', 'covers/catbag-cover.webp'),
                 'lp_cover_mobile' => $this->image('catbag-cover-m.webp', 'covers/catbag-cover-m.webp'),
                 'lp_cover_text' => true,
+                'lp_spec_image' => $this->image('catbag-specs.webp', 'specs/catbag-specs.webp'),
                 'gallery' => [
                     $this->image('catbag-pink.webp', 'products/catbag-pink.webp'),
                     $this->image('catbag-cyan.webp', 'products/catbag-cyan.webp'),
