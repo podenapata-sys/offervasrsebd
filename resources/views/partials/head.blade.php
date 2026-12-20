@@ -1,0 +1,17 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>{{ $title ?? $settings['site_name'] }}</title>
+<meta name="description" content="{{ $metaDescription ?? $settings['tagline'] }}">
+<meta name="theme-color" content="#08273f">
+<meta property="og:site_name" content="{{ $settings['site_name'] }}">
+<meta property="og:title" content="{{ $title ?? $settings['site_name'] }}">
+<meta property="og:image" content="{{ $ogImage ?? asset('images/logo-512.png') }}">
+<link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+<link rel="preload" href="{{ asset('vendor/fonts/hind-siliguri-bengali-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('vendor/fonts/fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
+@include('partials.tracking-head')

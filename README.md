@@ -1,1 +1,82 @@
-# offer-varsebd
+# Offer Verse BD — online store
+
+A Bangla e-commerce store with an admin panel, built for Facebook-ad traffic and cash-on-delivery orders in Bangladesh.
+
+**Stack:** Laravel 12, Filament 3 (admin), Blade + Bootstrap 5 (storefront), MySQL or SQLite. No Node build step — CSS, JS and fonts are self-hosted in `public/`.
+
+## What it does
+
+**Storefront**
+- Home (banners, categories, hot deals, featured, new arrivals), category pages, search, product pages, static pages (about, delivery, return, warranty, privacy).
+- Cart and one-page checkout: name, phone, address, inside/outside Dhaka. Cash on delivery by default; bKash and Nagad (with TrxID) can be switched on in Settings.
+- **Bundle offers** per product (e.g. 1 pc ৳490, 2 pcs ৳890 free delivery, 3 pcs ৳1250).
+- **Ad landing pages** at `/lp/{product-slug}`: headline, feature cards, specs, FAQ and an order form on the same page. Turn on per product in the admin's "Landing page" tab.
+- Order tracking (order number + phone), thank-you page.
+- Facebook Pixel and Google Tag Manager: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase (once per order).
+- Phone numbers are cleaned automatically (`+880 1712-345678`, Bangla digits → `01712345678`). Double-taps on "order" don't create duplicate orders. Order forms are rate-limited per IP.
+- Old Quick Shop links (`/public/...`) redirect to the new URLs, so existing ads and shares keep working.
+
+**Admin (`/admin`)**
+- Dashboard: today's orders and sales, pending count, 14-day chart, top products, latest orders.
+- Orders: status tabs, change status from the list, call / WhatsApp the customer, print invoices (single or bulk), export a courier CSV (Steadfast format), create phone orders by hand.
+- Products with bundle offers, landing page content and SEO; categories, banners, pages, admin users.
+- Settings: store name, phone, WhatsApp, delivery charges, free-delivery minimum, bKash/Nagad numbers, Pixel ID, GTM ID, new-order email alert.
+
+## Run it locally
+
+Needs PHP 8.2+ (with the `sqlite3`, `mbstring` and `intl` extensions) and Composer.
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
+
+Store: http://127.0.0.1:8000 · Admin: http://127.0.0.1:8000/admin
+Seeding prints the admin email and password. Locally the password is `password` unless you set `ADMIN_PASSWORD` in `.env`.
+
+Seeding imports the 220 products, 41 categories, product images and banners from the old site.
+
+Tests: `php artisan test`
+
+## Deploy to cPanel (shared hosting)
+
+1. **Database:** cPanel → MySQL Databases → create a database and user, give the user all privileges.
+2. **Upload:** zip the project (without `vendor/`, `.env`, `database/database.sqlite`) and extract it to e.g. `~/offerversebd`. Run `composer install --no-dev --optimize-autoloader` there (cPanel Terminal), or upload `vendor/` from your machine.
+3. **Point the domain** to `~/offerversebd/public` (cPanel → Domains → Document Root). If your host can't change it, ask support — don't move `public/` files out.
+4. **`.env`:**
+   ```
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://yourdomain.com
+   DB_CONNECTION=mysql
+   DB_HOST=localhost
+   DB_DATABASE=...
+   DB_USERNAME=...
+   DB_PASSWORD=...
+   ADMIN_EMAIL=you@yourdomain.com
+   ADMIN_PASSWORD=a-long-unique-password
+   MAIL_MAILER=smtp   # plus your cPanel email account's SMTP details, for order alerts
+   ```
+5. Run once:
+   ```bash
+   php artisan key:generate
+   php artisan migrate --seed --force
+   php artisan storage:link
+   php artisan optimize
+   ```
+6. Log in at `/admin`, then **Settings**: real phone, WhatsApp, bKash/Nagad, delivery charges, Pixel ID. Remove `ADMIN_PASSWORD` from `.env` afterwards.
+
+If `storage:link` is blocked by the host, create the symlink `public/storage → ../storage/app/public` in File Manager, or ask support.
+
+After changing `.env` or code on the server, run `php artisan optimize` again.
+
+## Security notes
+
+- Never seed a live server without `ADMIN_PASSWORD` set — without it a random one is generated and printed once.
+- Keep `APP_DEBUG=false` in production.
+- Product descriptions and page content are cleaned of scripts before display.
