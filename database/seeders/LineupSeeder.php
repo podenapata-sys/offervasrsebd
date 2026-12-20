@@ -39,20 +39,20 @@ class LineupSeeder extends Seeder
             $bag->forceFill([
                 'price' => 490, 'old_price' => 790,
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30,
-                'image' => $this->image('catbag-all.webp', 'products/catbag-all.webp'),
+                'image' => $this->image('catbag-all-v2.webp', 'products/catbag-all-v2.webp'),
                 'lp_cover' => $this->image('catbag-cover.webp', 'covers/catbag-cover.webp'),
                 'lp_cover_mobile' => $this->image('catbag-cover-m.webp', 'covers/catbag-cover-m.webp'),
                 'lp_cover_text' => true,
                 'lp_spec_image' => $this->image('catbag-specs.webp', 'specs/catbag-specs.webp'),
                 'gallery' => [
-                    $this->image('catbag-pink.webp', 'products/catbag-pink.webp'),
-                    $this->image('catbag-cyan.webp', 'products/catbag-cyan.webp'),
-                    $this->image('catbag-yellow.webp', 'products/catbag-yellow.webp'),
+                    $this->image('catbag-pink-v2.webp', 'products/catbag-pink-v2.webp'),
+                    $this->image('catbag-cyan-v2.webp', 'products/catbag-cyan-v2.webp'),
+                    $this->image('catbag-yellow-v2.webp', 'products/catbag-yellow-v2.webp'),
                 ],
                 'colors' => [
-                    ['name' => 'পিংক', 'hex' => '#ff7eb6', 'image' => 'products/catbag-pink.webp'],
-                    ['name' => 'সায়ান', 'hex' => '#22c4f0', 'image' => 'products/catbag-cyan.webp'],
-                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow.webp'],
+                    ['name' => 'পিংক', 'hex' => '#ff7eb6', 'image' => 'products/catbag-pink-v2.webp'],
+                    ['name' => 'সায়ান', 'hex' => '#22c4f0', 'image' => 'products/catbag-cyan-v2.webp'],
+                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow-v2.webp'],
                 ],
             ])->save();
             $bag->offers()->delete();
