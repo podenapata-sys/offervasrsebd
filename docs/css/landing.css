@@ -274,3 +274,21 @@
     .lp-cover-text .sub b { font-size: 1.35rem; }
     .lp-cover-text .lp-cta { display: flex; width: 100%; margin-top: .85rem; font-size: 1.05rem; padding: .55rem .55rem .55rem 1.3rem; }
 }
+
+/* how to order steps (structure: 21st.dev How It Works Steps) */
+.lp-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--lp-blue); }
+.lp-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; gap: 1rem; position: relative; }
+.lp-steps li { position: relative; display: flex; gap: .9rem; align-items: flex-start; background: linear-gradient(180deg, #fff, var(--lp-ice)); border: 1px solid var(--lp-line); border-radius: 18px; padding: 1rem; box-shadow: 0 8px 22px rgba(6, 42, 71, .07); }
+.lp-steps .n { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.15rem; background-image: var(--lp-gloss), var(--lp-grad); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 14px rgba(20, 116, 196, .3); position: relative; z-index: 1; }
+.lp-steps h3 { font-size: 1.02rem; font-weight: 700; color: var(--lp-navy); margin: .15rem 0 .2rem; }
+.lp-steps p { font-size: .9rem; color: var(--lp-muted); margin: 0; line-height: 1.6; }
+@media (max-width: 767.98px) {
+    .lp-steps li:not(:last-child)::after { content: ''; position: absolute; left: calc(1rem + 21px); top: calc(1rem + 44px); bottom: -1rem; width: 2px; background: linear-gradient(var(--lp-cyan), var(--lp-line)); }
+}
+@media (min-width: 768px) {
+    .lp-steps { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .lp-steps::before { content: ''; position: absolute; left: 12%; right: 12%; top: calc(1rem + 22px); height: 2px; background: linear-gradient(90deg, var(--lp-line), var(--lp-cyan), var(--lp-line)); }
+    .lp-steps li { flex-direction: column; align-items: center; text-align: center; background: transparent; border: 0; box-shadow: none; padding: 1rem .5rem 0; }
+}
+.lp-steps-cta { display: inline-flex; width: auto; padding-inline: 1.6rem; }
+@media (max-width: 575.98px) { .lp-steps-cta { display: flex; width: 100%; } }

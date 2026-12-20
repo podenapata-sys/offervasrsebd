@@ -246,6 +246,25 @@
     </div>
 </section>
 
+{{-- HOW TO ORDER (structure from 21st.dev "How It Works Steps") --}}
+<section class="lp-section lp-steps-sec">
+    <div class="container-lg">
+        <div class="text-center mb-4">
+            <span class="lp-kicker">কীভাবে অর্ডার করবেন</span>
+            <h2 class="lp-h2 mt-1">মাত্র ৪ ধাপে অর্ডার</h2>
+        </div>
+        <ol class="lp-steps">
+            <li><span class="n">১</span><div><h3>প্যাকেজ ও কালার বাছুন</h3><p>পছন্দের অফার আর কালার সিলেক্ট করুন</p></div></li>
+            <li><span class="n">২</span><div><h3>নাম, নম্বর ও ঠিকানা দিন</h3><p>অগ্রিম টাকা লাগবে না, ৩০ সেকেন্ডেই শেষ</p></div></li>
+            <li><span class="n">৩</span><div><h3>ফোনে কনফার্মেশন</h3><p>আমাদের টিম কল করে অর্ডার কনফার্ম করবে</p></div></li>
+            <li><span class="n">৪</span><div><h3>হাতে পেয়ে টাকা দিন</h3><p>পণ্য দেখে ক্যাশ অন ডেলিভারিতে পেমেন্ট</p></div></li>
+        </ol>
+        <div class="text-center mt-4">
+            <a href="#order" class="lp-cta lp-steps-cta"><span>এখনই অর্ডার করুন</span><i class="bi bi-arrow-up-circle-fill fs-4"></i></a>
+        </div>
+    </div>
+</section>
+
 {{-- SPECS / DESCRIPTION --}}
 @if ($product->lp_specs || $product->description)
     <section class="lp-section pt-0">
