@@ -33,7 +33,7 @@ function doPost(e) {
   var body;
   try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
   catch (err) { return json_({ ok: false, message: 'Bad request' }); }
-  try { return json_(handleOrder(body)); }
+  try { return json_(body.action === 'lead' ? handleLead(body) : handleOrder(body)); }
   catch (err) {
     console.error(err);
     return json_({ ok: false, message: 'অর্ডার নেওয়া যায়নি, একটু পরে আবার চেষ্টা করুন।' });
@@ -61,6 +61,7 @@ function handleOrder(body) {
   var customer = c.customer;
 
   var priced = priceItems(catalog, body.items);
+  if (priced.stale) { catalog = loadCatalog_(true); priced = priceItems(catalog, body.items); } // prices were just republished
   if (priced.error) return { ok: false, message: priced.error };
   var totals = totalsFor(catalog.settings, priced.lines, customer.shipping_zone);
 
@@ -93,6 +94,7 @@ function handleOrder(body) {
     lock.releaseLock();
   }
   cache.put(dupKey, JSON.stringify(order), 120);
+  try { markLeadsOrdered_(customer.phone, order.order_number); } catch (err) { console.error('lead update failed', err); }
   notify_(order, customer);
   return { ok: true, order: order };
 }
@@ -158,7 +160,8 @@ function priceItems(catalog, items) {
     if (!(qty >= 1 && qty <= 20)) return { error: 'পরিমাণ ১ থেকে ২০ এর মধ্যে হতে হবে।' };
     var offer = null;
     if (p.offers.length) {
-      offer = p.offers.filter(function (o) { return o.id === Number(it.offer_id); })[0] || p.offers[0];
+      offer = it.offer_id == null ? p.offers[0] : p.offers.filter(function (o) { return o.id === Number(it.offer_id); })[0];
+      if (!offer) return { error: 'অফারটি বদলে গেছে। পেজটি রিফ্রেশ করে আবার অর্ডার করুন।', stale: true };
     }
     var unit = offer ? offer.price : p.price;
     var pieces = (offer ? Math.max(1, Number(offer.quantity) || 1) : 1) * qty;
@@ -223,6 +226,119 @@ function rateOk_(cache, key, max, seconds) {
   return true;
 }
 
+/* ---------------- abandoned carts ---------------- */
+// The order forms send what a visitor has typed once their phone number is valid, before they confirm.
+// One row per visitor (Lead ID); it turns "ordered" by itself when that phone places an order.
+
+var LEAD_SHEET = 'Abandoned';
+var LEAD_HEADERS = ['First seen', 'Last seen', 'Status', 'Name', 'Phone', 'Address', 'Items', 'Total', 'Source', 'Page', 'Note', 'Lead ID'];
+var LCOL = {}; LEAD_HEADERS.forEach(function (h, i) { LCOL[h] = i; });
+var LEAD_STATUSES = ['new', 'called', 'ordered', 'not interested'];
+
+function handleLead(body) {
+  if (body.website) return { ok: true };
+  var str = function (v, max) { return String(v == null ? '' : v).trim().slice(0, max); };
+  var phone = normalisePhone(body.phone);
+  var id = str(body.lead_id, 40).replace(/[^\w-]/g, '');
+  if (!/^01[3-9]\d{8}$/.test(phone) || id.length < 8) return { ok: false };
+  var cache = CacheService.getScriptCache();
+  if (!rateOk_(cache, 'lead:' + id, 20, 600) || !rateOk_(cache, 'lead:all', 120, 60)) return { ok: false };
+
+  var items = '', total = '';
+  try {
+    var catalog = loadCatalog_();
+    var lines = [];
+    (Array.isArray(body.items) ? body.items.slice(0, 20) : []).forEach(function (it) {
+      var priced = priceItems(catalog, [it]);           // colours that don't add up yet are shown, not refused
+      if (priced.error && it && it.colors) priced = priceItems(catalog, [{ product_id: it.product_id, offer_id: it.offer_id, qty: it.qty }]);
+      if (!priced.error) lines = lines.concat(priced.lines);
+    });
+    items = lines.map(function (l) { return l.name + ' × ' + l.qty; }).join('\n');
+    var colors = (body.items || []).map(function (it) { return it && it.colors ? Object.keys(it.colors).filter(function (k) { return Number(it.colors[k]) > 0; }).map(function (k) { return k + ' ×' + Number(it.colors[k]); }).join(', ') : ''; }).filter(String);
+    if (colors.length && items.indexOf('কালার') < 0) items += '\n(কালার: ' + str(colors.join('; '), 200) + ')';
+    if (lines.length) total = totalsFor(catalog.settings, lines, body.shipping_zone === 'outside_dhaka' ? 'outside_dhaka' : 'inside_dhaka').total;
+  } catch (err) { console.error('lead pricing failed', err); }
+
+  var now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+  var row = [now, now, 'new', str(body.customer_name, 100), "'" + phone, str(body.address, 500), items, total,
+    body.source === 'landing' ? 'landing' : 'store', str(body.page, 200), '', id];
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = leadSheet_();
+    var last = sh.getLastRow();
+    var from = Math.max(2, last - 499);
+    if (last >= 2) {
+      var ids = sh.getRange(from, LCOL['Lead ID'] + 1, last - from + 1, 1).getValues();
+      for (var i = ids.length - 1; i >= 0; i--) {
+        if (String(ids[i][0]) === id) {
+          var r = from + i;
+          var cur = sh.getRange(r, 1, 1, LEAD_HEADERS.length).getValues()[0];
+          if (cur[LCOL['Status']] === 'ordered') return { ok: true };
+          row[LCOL['First seen']] = cur[LCOL['First seen']];
+          row[LCOL['Status']] = cur[LCOL['Status']] || 'new';
+          row[LCOL['Note']] = cur[LCOL['Note']];
+          sh.getRange(r, 1, 1, LEAD_HEADERS.length).setValues([row]);
+          return { ok: true };
+        }
+      }
+    }
+    sh.appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+/** After an order: that phone's open abandoned rows become "ordered". */
+function markLeadsOrdered_(phone, orderNumber) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(LEAD_SHEET);
+  if (!sh || sh.getLastRow() < 2) return;
+  var last = sh.getLastRow(), from = Math.max(2, last - 499);
+  var vals = sh.getRange(from, 1, last - from + 1, LEAD_HEADERS.length).getValues();
+  vals.forEach(function (r, i) {
+    if (normalisePhone(r[LCOL['Phone']]) === phone && r[LCOL['Status']] !== 'ordered') {
+      sh.getRange(from + i, LCOL['Status'] + 1).setValue('ordered');
+      sh.getRange(from + i, LCOL['Note'] + 1).setValue(('Order ' + orderNumber + ' ' + (r[LCOL['Note']] || '')).trim());
+    }
+  });
+}
+
+function leadSheet_() {
+  return SpreadsheetApp.getActive().getSheetByName(LEAD_SHEET) || setupLeads();
+}
+
+/** Creates the "Abandoned" sheet. Runs by itself on the first abandoned cart; safe to run again. */
+function setupLeads() {
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(LEAD_SHEET) || ss.insertSheet(LEAD_SHEET);
+  sh.getRange(1, 1, 1, LEAD_HEADERS.length).setValues([LEAD_HEADERS]).setFontWeight('bold').setBackground('#7a2e00').setFontColor('#ffffff');
+  sh.setFrozenRows(1);
+  var rows = sh.getMaxRows() - 1;
+  sh.getRange(2, LCOL['Status'] + 1, rows, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(LEAD_STATUSES, true).setAllowInvalid(false).build());
+  sh.getRange(2, LCOL['Phone'] + 1, rows, 1).setNumberFormat('@');
+  sh.getRange(2, LCOL['Items'] + 1, rows, 1).setWrap(true);
+  var colors = { 'new': '#ffe0cc', called: '#d3f3fa', ordered: '#d9f5df', 'not interested': '#eeeeee' };
+  var statusRange = sh.getRange(2, LCOL['Status'] + 1, rows, 1);
+  sh.setConditionalFormatRules(Object.keys(colors).map(function (s) {
+    return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(s).setBackground(colors[s]).setRanges([statusRange]).build();
+  }));
+  sh.setColumnWidth(LCOL['Address'] + 1, 220);
+  sh.setColumnWidth(LCOL['Items'] + 1, 240);
+  sh.hideColumns(LCOL['Lead ID'] + 1);
+  return sh;
+}
+
+/** Menu: how many abandoned carts are waiting for a call. */
+function showLeads() {
+  var sh = SpreadsheetApp.getActive().getSheetByName(LEAD_SHEET);
+  var rows = sh ? sh.getDataRange().getDisplayValues().slice(1) : [];
+  var open = rows.filter(function (r) { return r[LCOL['Status']] === 'new'; });
+  SpreadsheetApp.getUi().alert(open.length + ' abandoned cart(s) to call (status "new") in the "Abandoned" sheet.\n' +
+    'Call them, then set Status to "called" or "not interested". Rows turn "ordered" by themselves when that number orders.');
+}
+
 /* ---------------- tracking ---------------- */
 
 function trackOrder(number, phone) {
@@ -251,15 +367,15 @@ function trackOrder(number, phone) {
 
 /* ---------------- catalog ---------------- */
 
-function loadCatalog_() {
+function loadCatalog_(fresh) {
   var cache = CacheService.getScriptCache();
-  var hit = cache.get('catalog');
+  var hit = fresh ? null : cache.get('catalog2');
   var compact = hit ? JSON.parse(hit) : null;
   if (!compact) {
     var res = UrlFetchApp.fetch(SITE_URL + '/catalog.json?t=' + Date.now(), { muteHttpExceptions: true });
     if (res.getResponseCode() !== 200) throw new Error('catalog.json returned ' + res.getResponseCode());
     compact = compactCatalog(JSON.parse(res.getContentText()));
-    cache.put('catalog', JSON.stringify(compact), 300); // prices refresh within 5 minutes of a publish
+    cache.put('catalog2', JSON.stringify(compact), 300); // prices refresh within 5 minutes of a publish
   }
   return expandCatalog(compact);
 }
@@ -270,7 +386,8 @@ function compactCatalog(c) {
     s: c.settings,
     p: c.products.map(function (p) {
       return [p.id, p.name, p.price, p.free_delivery ? 1 : 0, p.in_stock ? 1 : 0,
-        p.offers.map(function (o) { return [o.id, o.label, o.price, o.free_delivery ? 1 : 0]; })];
+        p.offers.map(function (o) { return [o.id, o.label, o.price, o.free_delivery ? 1 : 0, o.quantity || 1]; }),
+        p.colors || []];
     }),
   };
 }
@@ -279,7 +396,8 @@ function expandCatalog(k) {
   var byId = {};
   k.p.forEach(function (a) {
     byId[a[0]] = { id: a[0], name: a[1], price: a[2], free_delivery: !!a[3], in_stock: !!a[4],
-      offers: a[5].map(function (o) { return { id: o[0], label: o[1], price: o[2], free_delivery: !!o[3] }; }) };
+      offers: a[5].map(function (o) { return { id: o[0], label: o[1], price: o[2], free_delivery: !!o[3], quantity: o[4] || 1 }; }),
+      colors: a[6] || [] };
   });
   return { settings: k.s, byId: byId };
 }
@@ -333,6 +451,7 @@ function setup() {
   sh.setColumnWidth(COL['Address'] + 1, 220);
   sh.setColumnWidth(COL['Items'] + 1, 260);
   sh.hideColumns(COL['Item data'] + 1);
+  setupLeads();
   return sh;
 }
 
@@ -340,6 +459,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Offer Verse')
     .addItem('Courier sheet (confirmed orders)', 'makeCourierSheet')
     .addItem('Today\'s sales summary', 'showToday')
+    .addItem('Abandoned carts to call', 'showLeads')
     .addSeparator()
     .addItem('Set up / repair Orders sheet', 'setup')
     .addToUi();

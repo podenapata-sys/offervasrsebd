@@ -180,19 +180,47 @@
         setBusy(btn, false);
     }
 
+    /* ---------- abandoned cart: save what the visitor typed once the phone number is valid ---------- */
+    function watchLead(form, source, itemsFn) {
+        if (!OV.api || !form) return { done() {} };
+        let id = sessionStorage.getItem('ov_lead_' + source);
+        if (!id) { id = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('ov_lead_' + source, id); }
+        let last = '', timer = null, ordered = false;
+        const send = () => {
+            if (ordered) return;
+            const c = readCustomer(form);
+            if (c.website || !/^01[3-9]\d{8}$/.test(c.phone)) return;
+            const body = JSON.stringify({ action: 'lead', lead_id: id, source, page: location.pathname,
+                customer_name: c.customer_name, phone: c.phone, address: c.address, shipping_zone: c.shipping_zone, items: itemsFn() });
+            if (body === last) return;
+            last = body;
+            try { fetch(OV.api, { method: 'POST', body, keepalive: true }).catch(() => {}); } catch (e) {}
+        };
+        const soon = () => { clearTimeout(timer); timer = setTimeout(send, 2500); };
+        form.addEventListener('input', soon);
+        form.addEventListener('change', soon);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(timer); send(); } });
+        window.addEventListener('pagehide', () => { clearTimeout(timer); send(); });
+        return { done() { ordered = true; clearTimeout(timer); sessionStorage.removeItem('ov_lead_' + source); } };
+    }
+
     /* ---------- landing page order form ---------- */
     const lp = document.querySelector('form[data-ov-order]');
     if (lp) {
         lp.setAttribute('novalidate', '');
-        lp.addEventListener('submit', e => {
-            e.preventDefault();
+        const lpItem = () => {
             const offer = lp.querySelector('input[name=offer_id]:checked');
             const item = { product_id: +lp.dataset.ovOrder, offer_id: offer && offer.value ? +offer.value : null, qty: Math.max(1, +(lp.querySelector('[name=qty]')?.value || 1)) };
             const colors = {};
             lp.querySelectorAll('input[name^="colors["]').forEach(i => { if (+i.value > 0) colors[i.name.slice(7, -1)] = +i.value; });
             if (Object.keys(colors).length) item.colors = colors;
-            const payload = Object.assign(readCustomer(lp), { source: 'landing', items: [item] });
-            placeOrder(lp, document.getElementById('lp-submit') || lp.querySelector('button'), payload);
+            return item;
+        };
+        const lpLead = watchLead(lp, 'landing', () => [lpItem()]);
+        lp.addEventListener('submit', e => {
+            e.preventDefault();
+            const payload = Object.assign(readCustomer(lp), { source: 'landing', items: [lpItem()] });
+            placeOrder(lp, document.getElementById('lp-submit') || lp.querySelector('button'), payload, () => lpLead.done());
         });
     }
 
@@ -272,13 +300,12 @@
             form.addEventListener('change', recalc);
             recalc();
             track('InitiateCheckout', { value: sub, currency: 'BDT', num_items: lines.reduce((a, l) => a + l.qty, 0) });
+            const coItems = () => lines.map(l => ({ product_id: l.product.id, offer_id: l.offer ? l.offer.id : null, qty: l.qty }));
+            const coLead = watchLead(form, 'store', coItems);
             form.addEventListener('submit', e => {
                 e.preventDefault();
-                const payload = Object.assign(readCustomer(form), {
-                    source: 'store',
-                    items: lines.map(l => ({ product_id: l.product.id, offer_id: l.offer ? l.offer.id : null, qty: l.qty })),
-                });
-                placeOrder(form, $('#ov-submit'), payload, () => saveCart([]));
+                const payload = Object.assign(readCustomer(form), { source: 'store', items: coItems() });
+                placeOrder(form, $('#ov-submit'), payload, () => { coLead.done(); saveCart([]); });
             });
         })();
     }

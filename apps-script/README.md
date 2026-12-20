@@ -25,6 +25,15 @@ Orders from the website land in a Google Sheet. The Sheet is your order admin. Y
 - Menu **Offer Verse → Today's sales summary**.
 - The Google Sheets phone app works for all of this.
 
+
+## Abandoned carts
+
+When a visitor types a valid phone number on an order form but doesn't confirm, their name, phone, address and chosen bundle are saved in the **Abandoned** sheet (created by itself). One row per visitor, kept up to date while they type.
+
+- Call the **new** rows (orange). Afterwards set Status to `called` or `not interested`.
+- If that phone number places an order later, the row turns `ordered` (green) by itself, with the order number in **Note**.
+- Menu **Offer Verse → Abandoned carts to call** shows how many are waiting.
+
 ## Telegram alerts (optional)
 
 1. In Telegram, talk to **@BotFather** → `/newbot` → copy the bot token.
