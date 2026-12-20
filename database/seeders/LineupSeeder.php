@@ -68,7 +68,15 @@ class LineupSeeder extends Seeder
                 'slug' => '3-in-1-winter-hood',
                 'price' => 390,
                 'old_price' => 690,
-                'colors' => [['name' => 'কালো', 'hex' => '#1b1f24'], ['name' => 'সিলভার', 'hex' => '#c3c9cf']],
+                'image' => $this->image('hood-both.webp', 'products/hood-both.webp'),
+                'gallery' => [
+                    $this->image('hood-black.webp', 'products/hood-black.webp'),
+                    $this->image('hood-silver.webp', 'products/hood-silver.webp'),
+                ],
+                'colors' => [
+                    ['name' => 'কালো', 'hex' => '#1b1f24', 'image' => 'products/hood-black.webp'],
+                    ['name' => 'সিলভার', 'hex' => '#c3c9cf', 'image' => 'products/hood-silver.webp'],
+                ],
                 'short_description' => 'মাস্ক, হুড আর স্কার্ফ – তিনটি একসাথে। শীত ও বাতাস থেকে মাথা, কান, মুখ ও ঘাড়ের সম্পূর্ণ সুরক্ষা।',
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'free_delivery' => false, 'sort_order' => 20,
                 'lp_enabled' => true,
@@ -130,9 +138,8 @@ class LineupSeeder extends Seeder
             ])->save();
         }
 
-        // Hood and gloves: no photos until the owner sends real ones (old photos belonged to another shop).
-        // The store shows the branded placeholder instead.
-        Product::whereIn('sku', ['QS-363', 'OV-GLOVES'])->update(['image' => null, 'gallery' => null]);
+        // Gloves: no photos until the owner sends real ones. The store shows the branded placeholder instead.
+        Product::where('sku', 'OV-GLOVES')->update(['image' => null, 'gallery' => null]);
 
         // Home banner: the owner's hero image only.
         Banner::query()->update(['is_active' => false]);
