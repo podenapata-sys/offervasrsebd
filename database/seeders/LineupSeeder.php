@@ -55,8 +55,7 @@ class LineupSeeder extends Seeder
                     ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow-v2.webp'],
                 ],
             ])->save();
-            $bag->offers()->delete();
-            $bag->offers()->createMany([
+            $this->syncOffers($bag, [
                 ['label' => '১ পিস', 'quantity' => 1, 'price' => 490, 'old_price' => 790, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
                 ['label' => '২ পিস', 'quantity' => 2, 'price' => 890, 'old_price' => 1580, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
                 ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1250, 'old_price' => 2370, 'free_delivery' => true, 'sort_order' => 3],
@@ -106,8 +105,7 @@ class LineupSeeder extends Seeder
                 ],
                 'lp_faqs' => $faqs,
             ])->save();
-            $hood->offers()->delete();
-            $hood->offers()->createMany([
+            $this->syncOffers($hood, [
                 ['label' => '১ পিস', 'quantity' => 1, 'price' => 390, 'old_price' => 690, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
                 ['label' => '২ পিস', 'quantity' => 2, 'price' => 750, 'old_price' => 1380, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
                 ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1100, 'old_price' => 2070, 'free_delivery' => true, 'sort_order' => 3],
@@ -153,5 +151,19 @@ class LineupSeeder extends Seeder
         Banner::query()->update(['is_active' => false]);
         $this->image('hero-main.webp', 'banners/hero-main.webp');
         Banner::updateOrCreate(['image' => 'banners/hero-main.webp'], ['title' => 'একটার বেশি অর্ডারে ফ্রি ডেলিভারি', 'mobile_image' => null, 'link' => '/products', 'is_active' => true, 'sort_order' => 1]);
+    }
+
+    /**
+     * Update bundles in place (matched by piece count) so their ids never change:
+     * the website and the order script both refer to bundles by id.
+     */
+    private function syncOffers(Product $product, array $rows): void
+    {
+        $keep = [];
+        foreach ($rows as $row) {
+            $offer = $product->offers()->updateOrCreate(['quantity' => $row['quantity']], $row + ['badge' => null]);
+            $keep[] = $offer->id;
+        }
+        $product->offers()->whereNotIn('id', $keep)->delete();
     }
 }
