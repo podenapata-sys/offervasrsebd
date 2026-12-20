@@ -85,6 +85,8 @@ class Settings extends Page implements HasForms
                 Forms\Components\Tabs\Tab::make('Tracking & alerts')->schema([
                     Forms\Components\TextInput::make('facebook_pixel_id')->label('Facebook Pixel ID')
                         ->helperText('Fires PageView, ViewContent, AddToCart, InitiateCheckout and Purchase.'),
+                    Forms\Components\TextInput::make('facebook_domain_verification')->label('Facebook domain verification code')
+                        ->helperText('Only the content="..." part of the meta tag Meta gives you.'),
                     Forms\Components\TextInput::make('gtm_id')->label('Google Tag Manager ID')->placeholder('GTM-XXXXXXX'),
                     Forms\Components\TextInput::make('order_notify_email')->label('Email me on every new order')->email()
                         ->helperText('Needs mail settings (MAIL_*) in .env.'),

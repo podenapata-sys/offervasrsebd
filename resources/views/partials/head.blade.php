@@ -3,6 +3,8 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ $title ?? $settings['site_name'] }}</title>
 <meta name="description" content="{{ $metaDescription ?? $settings['tagline'] }}">
+@if (! empty($settings['facebook_domain_verification']))<meta name="facebook-domain-verification" content="{{ $settings['facebook_domain_verification'] }}">
+@endif
 <meta name="theme-color" content="#08273f">
 <meta property="og:site_name" content="{{ $settings['site_name'] }}">
 <meta property="og:title" content="{{ $title ?? $settings['site_name'] }}">
