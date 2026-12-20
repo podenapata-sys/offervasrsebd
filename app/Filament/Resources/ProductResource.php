@@ -98,6 +98,9 @@ class ProductResource extends Resource
                         ->schema([
                             Forms\Components\TextInput::make('name')->label('Colour name')->required()->placeholder('পিংক')->maxLength(30),
                             Forms\Components\ColorPicker::make('hex')->label('Swatch')->default('#22c4f0'),
+                            Forms\Components\FileUpload::make('image')->label('Photo of this colour (optional)')
+                                ->image()->directory('products')->maxSize(3072)->columnSpanFull()
+                                ->helperText('Shown in front when a buyer picks this colour. Add it to the gallery too.'),
                         ])->columns(2)->defaultItems(0)->reorderable()->addActionLabel('Add colour'),
                 ]),
 

@@ -82,8 +82,15 @@
             <div class="row g-4 align-items-start">
                 <div class="col-lg-6">
                     @php($photos = $product->gallery_urls)
-                    <div class="lp-hero-img lp-photos">
-                        <div class="main"><img id="lp-main-img" src="{{ $photos[0] }}" alt="{{ $product->name }}" width="700" height="700"></div>
+                    <div class="lp-photos">
+                        <div class="main" id="lp-main" style="--bg: url('{{ $photos[0] }}')">
+                            <img id="lp-main-img" src="{{ $photos[0] }}" alt="{{ $product->name }}" width="700" height="875">
+                            @if (count($photos) > 1)
+                                <button type="button" class="nav prev" data-go="-1" aria-label="আগের ছবি"><i class="bi bi-chevron-left"></i></button>
+                                <button type="button" class="nav next" data-go="1" aria-label="পরের ছবি"><i class="bi bi-chevron-right"></i></button>
+                                <span class="count font-en"><span id="lp-photo-n">1</span>/{{ count($photos) }}</span>
+                            @endif
+                        </div>
                         @if (count($photos) > 1)
                             <div class="thumbs">
                                 @foreach ($photos as $url)
@@ -133,7 +140,7 @@
                                     <span class="lp-color-need" id="lp-color-need"></span>
                                 </div>
                                 @foreach ($colors as $c)
-                                    <div class="lp-color" data-color="{{ $c['name'] }}">
+                                    <div class="lp-color" data-color="{{ $c['name'] }}" @if (! empty($c['image'])) data-img="{{ \App\Models\Product::url($c['image']) }}" @endif>
                                         <span class="sw" style="--c: {{ preg_match('/^#[0-9a-fA-F]{3,8}$/', $c['hex'] ?? '') ? $c['hex'] : '#22c4f0' }}"></span>
                                         <span class="nm">{{ $c['name'] }}</span>
                                         <div class="lp-qty">
@@ -392,10 +399,36 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
     @endunless
     form.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => document.getElementById('ov-trx')?.classList.toggle('d-none', r.value === 'cod')));
     fitColors(); recalc();
-    // Photo gallery thumbnails
-    document.querySelectorAll('.lp-photos .thumbs button').forEach(b => b.addEventListener('click', () => {
-        document.getElementById('lp-main-img').src = b.dataset.src;
-        document.querySelectorAll('.lp-photos .thumbs button').forEach(x => x.classList.toggle('active', x === b));
+    // Photo viewer: thumbnails, arrows, swipe, and the picked colour's photo comes to the front
+    const thumbs = [...document.querySelectorAll('.lp-photos .thumbs button')];
+    const photos = thumbs.map(t => t.dataset.src);
+    const mainBox = document.getElementById('lp-main'), mainImg = document.getElementById('lp-main-img');
+    let shown = 0;
+    function showPhoto(i) {
+        if (!photos.length) return;
+        shown = (i + photos.length) % photos.length;
+        mainImg.src = photos[shown];
+        mainBox.style.setProperty('--bg', `url('${photos[shown]}')`);
+        thumbs.forEach((t, k) => t.classList.toggle('active', k === shown));
+        const n = document.getElementById('lp-photo-n'); if (n) n.textContent = shown + 1;
+    }
+    thumbs.forEach((t, k) => t.addEventListener('click', () => showPhoto(k)));
+    mainBox.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showPhoto(shown + (+b.dataset.go))));
+    let touchX = null;
+    mainBox.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    mainBox.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+        if (Math.abs(dx) > 40) showPhoto(shown + (dx < 0 ? 1 : -1));
+    });
+    colorRows.forEach(r => r.addEventListener('click', e => {
+        if (!r.dataset.img || (e.target.closest('[data-c="-1"]'))) return;
+        const k = photos.indexOf(r.dataset.img);
+        if (k >= 0) showPhoto(k);
+        if (window.innerWidth < 992 && e.target.closest('[data-c="1"]')) {
+            const top = mainBox.getBoundingClientRect().top;
+            if (top < -mainBox.offsetHeight / 2) mainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
     }));
     // Browsers may restore an earlier choice after load or on Back: re-sync then
     window.addEventListener('pageshow', () => { fitColors(); recalc(); });

@@ -39,7 +39,17 @@ class LineupSeeder extends Seeder
             $bag->forceFill([
                 'price' => 490, 'old_price' => 790,
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30,
-                'colors' => [['name' => 'পিংক', 'hex' => '#ff7eb6'], ['name' => 'সায়ান', 'hex' => '#22c4f0'], ['name' => 'হলুদ', 'hex' => '#ffd43b']],
+                'image' => $this->image('catbag-all.webp', 'products/catbag-all.webp'),
+                'gallery' => [
+                    $this->image('catbag-pink.webp', 'products/catbag-pink.webp'),
+                    $this->image('catbag-cyan.webp', 'products/catbag-cyan.webp'),
+                    $this->image('catbag-yellow.webp', 'products/catbag-yellow.webp'),
+                ],
+                'colors' => [
+                    ['name' => 'পিংক', 'hex' => '#ff7eb6', 'image' => 'products/catbag-pink.webp'],
+                    ['name' => 'সায়ান', 'hex' => '#22c4f0', 'image' => 'products/catbag-cyan.webp'],
+                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow.webp'],
+                ],
             ])->save();
             $bag->offers()->delete();
             $bag->offers()->createMany([
@@ -120,9 +130,9 @@ class LineupSeeder extends Seeder
             ])->save();
         }
 
-        // No product photos until the owner uploads real ones (old photos belonged to another shop).
+        // Hood and gloves: no photos until the owner sends real ones (old photos belonged to another shop).
         // The store shows the branded placeholder instead.
-        Product::whereIn('sku', self::LIVE_SKUS)->update(['image' => null, 'gallery' => null]);
+        Product::whereIn('sku', ['QS-363', 'OV-GLOVES'])->update(['image' => null, 'gallery' => null]);
 
         // Home banner: the owner's hero image only.
         Banner::query()->update(['is_active' => false]);

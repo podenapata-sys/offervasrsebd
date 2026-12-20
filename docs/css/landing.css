@@ -216,3 +216,23 @@
 .lp-photos .thumbs button { width: 72px; height: 72px; padding: 0; border-radius: 14px; overflow: hidden; border: 3px solid #fff; background: #fff; box-shadow: 0 6px 16px rgba(12, 88, 168, .14); opacity: .75; transition: opacity .15s, border-color .15s; }
 .lp-photos .thumbs button.active, .lp-photos .thumbs button:hover { opacity: 1; border-color: var(--lp-cyan); }
 .lp-photos .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* photo viewer: whole photo always visible, soft blurred fill behind it */
+.lp-photos { max-width: 540px; margin: 0 auto; }
+.lp-photos .main { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; border: 6px solid rgba(255, 255, 255, .9); box-shadow: 0 30px 60px rgba(12, 88, 168, .2); background: #eef8fd; touch-action: pan-y; }
+.lp-photos .main::before { content: ''; position: absolute; inset: -30px; background: var(--bg) center / cover no-repeat; filter: blur(26px) saturate(1.15); opacity: .65; }
+.lp-photos .main img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
+.lp-photos .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; color: var(--lp-navy); font-size: 1.1rem; display: grid; place-items: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(234, 248, 254, .9)); box-shadow: 0 6px 16px rgba(6, 42, 71, .2); }
+.lp-photos .nav.prev { left: 10px; } .lp-photos .nav.next { right: 10px; }
+.lp-photos .count { position: absolute; right: 12px; bottom: 12px; background: rgba(6, 42, 71, .65); color: #fff; font-size: .78rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; }
+@media (min-width: 992px) { .lp-hero .lp-photos { position: sticky; top: 90px; } }
+.lp-color[data-img] { cursor: pointer; }
+@media (max-width: 575.98px) {
+  .lp-cover-art { padding: 1rem 1.1rem; }
+  .lp-cover-art .tag { display: none; }
+  .lp-cover-art .h { font-size: 1.4rem; margin: 0 0 .45rem; }
+  .lp-cover-art .sub { font-size: .82rem; gap: .25rem .8rem; }
+  .lp-cover-art .sub b { font-size: 1rem; }
+  .lp-hero { padding-top: 1rem; }
+}
