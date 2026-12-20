@@ -262,3 +262,5 @@
 .lp-specs-img.is-photo img { aspect-ratio: 4 / 5; object-position: 50% 78%; }
 /* photo viewer: 4:5 photos fill the frame edge to edge */
 .lp-photos .main img.fill { object-fit: cover; }
+.lp-btn-fb { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; background: linear-gradient(180deg, #fff, #eef4ff); color: #1559c4; border: 2px solid #1877f2; font-weight: 700; border-radius: 999px; padding: .65rem 1rem; }
+.lp-btn-fb:hover { background: #1877f2; color: #fff; }

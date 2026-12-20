@@ -308,6 +308,7 @@
         <div class="row g-2">
             <div class="col-sm-6"><a href="tel:{{ $settings['phone'] }}" class="lp-btn-call w-100"><i class="bi bi-telephone-fill"></i> কল করে অর্ডার করুন</a></div>
             @if ($settings['whatsapp'])<div class="col-sm-6"><a href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি অর্ডার করতে চাই: '.$product->name) }}" class="lp-btn-wa w-100" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp এ অর্ডার</a></div>@endif
+            @if ($settings['facebook_url'])<div class="col-12"><a href="{{ $settings['facebook_url'] }}" class="lp-btn-fb w-100" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> আমাদের ফেসবুক পেজ দেখুন</a></div>@endif
         </div>
     </div>
 </section>
@@ -316,6 +317,7 @@
     <img src="{{ asset('images/logo-256.webp') }}" alt="" width="52" height="52" class="mb-2">
     <div class="fw-bold">{{ $settings['site_name'] }}</div>
     <div class="small">{{ $settings['address'] }} · <a href="tel:{{ $settings['phone'] }}" class="font-en">{{ $settings['phone'] }}</a></div>
+    @if ($settings['facebook_url'])<div class="small mt-1"><a href="{{ $settings['facebook_url'] }}" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook</a></div>@endif
     <div class="small mt-1 font-en">© {{ date('Y') }} {{ $settings['site_name'] }}</div>
 </footer>
 

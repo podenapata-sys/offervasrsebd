@@ -20,7 +20,7 @@ class Setting extends Model
         'email' => 'info@offerversebd.com',
         'address' => 'Dhaka, Bangladesh',
         'hours' => 'শনি-বৃহস্পতি: সকাল ৯টা - রাত ৯টা',
-        'facebook_url' => '',
+        'facebook_url' => 'https://www.facebook.com/profile.php?id=61593738059767',
         'messenger_url' => '',
         'instagram_url' => '',
         'youtube_url' => '',
