@@ -249,7 +249,7 @@
 .lp-cover-text .sub i { color: var(--lp-blue); }
 .lp-cover-text .lp-cta { min-width: 0; }
 /* phones and small tablets: the photo alone (the name and price sit right below in the order card) */
-@media (max-width: 767.98px) { .lp-cover-text { display: none; } .lp-cover-photo { border-radius: 16px; } }
+@media (max-width: 767.98px) { .lp-cover-photo { border-radius: 16px; } }
 @media (min-width: 768px) and (max-width: 991.98px) { .lp-cover-text { padding: 1.2rem 1.4rem; } .lp-cover-text .sub { font-size: .85rem; flex-direction: column; gap: .2rem; } .lp-cover-text .lp-cta { display: none; } }
 /* cover text: bigger */
 .lp-cover-text { width: 36%; padding-left: clamp(1.4rem, 3vw, 2.8rem); }
@@ -264,3 +264,13 @@
 .lp-photos .main img.fill { object-fit: cover; }
 .lp-btn-fb { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; background: linear-gradient(180deg, #fff, #eef4ff); color: #1559c4; border: 2px solid #1877f2; font-weight: 700; border-radius: 999px; padding: .65rem 1rem; }
 .lp-btn-fb:hover { background: #1877f2; color: #fff; }
+/* phones: the cover text sits under the photo, inside the cover card */
+@media (max-width: 767.98px) {
+    .lp-cover-photo { background: linear-gradient(180deg, #fff 0%, #eaf7fe 100%); }
+    .lp-cover-text { position: static; width: auto; padding: .9rem 1.1rem 1.15rem; align-items: stretch; }
+    .lp-cover-text .tag { align-self: flex-start; font-size: .8rem; padding: .25rem .75rem; }
+    .lp-cover-text .h { font-size: 1.55rem; margin: .5rem 0 .45rem; }
+    .lp-cover-text .sub { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .15rem .9rem; font-size: .92rem; }
+    .lp-cover-text .sub b { font-size: 1.35rem; }
+    .lp-cover-text .lp-cta { display: flex; width: 100%; margin-top: .85rem; font-size: 1.05rem; padding: .55rem .55rem .55rem 1.3rem; }
+}

@@ -450,14 +450,12 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
         const dx = e.changedTouches[0].clientX - touchX; touchX = null;
         if (Math.abs(dx) > 40) showPhoto(shown + (dx < 0 ? 1 : -1));
     });
+    // picking a colour brings its photo to the front - not on phones, where the photo is out of view
     colorRows.forEach(r => r.addEventListener('click', e => {
+        if (window.matchMedia('(max-width: 767.98px)').matches) return;
         if (!r.dataset.img || (e.target.closest('[data-c="-1"]'))) return;
         const k = photos.indexOf(r.dataset.img);
         if (k >= 0) showPhoto(k);
-        if (window.innerWidth < 992 && e.target.closest('[data-c="1"]')) {
-            const top = mainBox.getBoundingClientRect().top;
-            if (top < -mainBox.offsetHeight / 2) mainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
     }));
     // Browsers may restore an earlier choice after load or on Back: re-sync then
     window.addEventListener('pageshow', () => { fitColors(); recalc(); });
