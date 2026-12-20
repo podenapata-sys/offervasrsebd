@@ -15,6 +15,7 @@ class Product extends Model
 
     protected $casts = [
         'gallery' => 'array',
+        'colors' => 'array',
         'lp_bullets' => 'array',
         'lp_features' => 'array',
         'lp_specs' => 'array',

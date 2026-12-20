@@ -20,11 +20,15 @@
             @if ($product->discount)<span class="was">৳{{ number_format($product->old_price) }}</span>@endif
         </div>
         <div class="actions">
+            @if (! empty($product->colors))
+                <a class="btn btn-ov w-100" href="{{ route('landing.show', $product) }}#order"><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</a>
+            @else
             <form method="post" action="{{ route('cart.add', $product) }}" data-ov-add="{{ $product->id }}" onsubmit="ovTrack('AddToCart', {content_ids: ['{{ $product->id }}'], content_type: 'product', value: {{ $product->price }}, currency: 'BDT'})">
                 @csrf
                 <input type="hidden" name="buy_now" value="1">
                 <button class="btn btn-ov w-100"><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button>
             </form>
+            @endif
             <a class="btn btn-ov-outline w-100" href="{{ route('product.show', $product) }}">বিস্তারিত দেখুন</a>
         </div>
     </div>

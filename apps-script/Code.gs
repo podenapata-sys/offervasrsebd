@@ -127,6 +127,24 @@ function validateCustomer(b, settings) {
   return Object.keys(e).length ? { errors: e } : { customer: c };
 }
 
+/**
+ * The buyer's colour choice ({name: count}) as text, e.g. "পিংক ×2, হলুদ ×1".
+ * '' when none was sent (cart orders), null when it does not fit the product or the number of pieces.
+ */
+function colorTextFor(p, colors, pieces) {
+  var allowed = p.colors || [];
+  if (!colors || typeof colors !== 'object') return allowed.length && colors ? null : '';
+  var names = Object.keys(colors).filter(function (k) { return Number(colors[k]) > 0; });
+  if (!names.length) return allowed.length ? null : '';
+  var sum = 0, parts = [];
+  for (var i = 0; i < names.length; i++) {
+    var n = Number(colors[names[i]]);
+    if (allowed.indexOf(names[i]) < 0 || Math.floor(n) !== n || n > 80) return null;
+    sum += n; parts.push(names[i] + ' ×' + n);
+  }
+  return sum === pieces ? parts.join(', ') : null;
+}
+
 /** Prices cart items from the catalog. Same rules as the website. */
 function priceItems(catalog, items) {
   if (!Array.isArray(items) || !items.length || items.length > 20) return { error: 'কার্ট খালি বা ভুল।' };
@@ -143,14 +161,17 @@ function priceItems(catalog, items) {
       offer = p.offers.filter(function (o) { return o.id === Number(it.offer_id); })[0] || p.offers[0];
     }
     var unit = offer ? offer.price : p.price;
+    var pieces = (offer ? Math.max(1, Number(offer.quantity) || 1) : 1) * qty;
+    var colorText = colorTextFor(p, it.colors, pieces);
+    if (colorText === null) return { error: 'মোট ' + pieces + 'টা কালার বাছুন।' };
     lines.push({
       product_id: p.id,
       offer_id: offer ? offer.id : null,
-      name: offer ? p.name + ' (' + offer.label + ')' : p.name,
+      name: (offer ? p.name + ' (' + offer.label + ')' : p.name) + (colorText ? ' – কালার: ' + colorText : ''),
       qty: qty,
       unit: unit,
       total: unit * qty,
-      pieces: (offer ? Math.max(1, Number(offer.quantity) || 1) : 1) * qty,
+      pieces: pieces,
       free: !!((offer && offer.free_delivery) || p.free_delivery),
     });
   }

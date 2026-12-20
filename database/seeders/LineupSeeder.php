@@ -34,7 +34,21 @@ class LineupSeeder extends Seeder
         ];
 
         // 1. Cat sleeping bag (keeps its landing content from CatalogSeeder)
-        Product::where('sku', 'QS-372')->update(['is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30]);
+        $bag = Product::where('sku', 'QS-372')->first();
+        if ($bag) {
+            $bag->forceFill([
+                'price' => 490, 'old_price' => 790,
+                'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30,
+                'colors' => [['name' => 'পিংক', 'hex' => '#ff7eb6'], ['name' => 'সায়ান', 'hex' => '#22c4f0'], ['name' => 'হলুদ', 'hex' => '#ffd43b']],
+            ])->save();
+            $bag->offers()->delete();
+            $bag->offers()->createMany([
+                ['label' => '১ পিস', 'quantity' => 1, 'price' => 490, 'old_price' => 790, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
+                ['label' => '২ পিস', 'quantity' => 2, 'price' => 890, 'old_price' => 1580, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
+                ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1250, 'old_price' => 2370, 'free_delivery' => true, 'sort_order' => 3],
+                ['label' => '৪ পিস', 'quantity' => 4, 'price' => 1650, 'old_price' => 3160, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 4],
+            ]);
+        }
 
         // 2. 3-in-1 winter hood
         $hood = Product::where('sku', 'QS-363')->first();
@@ -42,8 +56,9 @@ class LineupSeeder extends Seeder
             $hood->forceFill([
                 'name' => '3-in-1 Winter Hood (মাস্ক + হুড + স্কার্ফ)',
                 'slug' => '3-in-1-winter-hood',
-                'price' => 490,
+                'price' => 390,
                 'old_price' => 690,
+                'colors' => [['name' => 'কালো', 'hex' => '#1b1f24'], ['name' => 'সিলভার', 'hex' => '#c3c9cf']],
                 'short_description' => 'মাস্ক, হুড আর স্কার্ফ – তিনটি একসাথে। শীত ও বাতাস থেকে মাথা, কান, মুখ ও ঘাড়ের সম্পূর্ণ সুরক্ষা।',
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'free_delivery' => false, 'sort_order' => 20,
                 'lp_enabled' => true,
@@ -67,9 +82,10 @@ class LineupSeeder extends Seeder
             ])->save();
             $hood->offers()->delete();
             $hood->offers()->createMany([
-                ['label' => '১ পিস', 'quantity' => 1, 'price' => 490, 'old_price' => 690, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
-                ['label' => '২ পিস (ফ্রি ডেলিভারি)', 'quantity' => 2, 'price' => 890, 'old_price' => 1380, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
-                ['label' => '৩ পিস (ফ্রি ডেলিভারি)', 'quantity' => 3, 'price' => 1250, 'old_price' => 2070, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 3],
+                ['label' => '১ পিস', 'quantity' => 1, 'price' => 390, 'old_price' => 690, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
+                ['label' => '২ পিস', 'quantity' => 2, 'price' => 750, 'old_price' => 1380, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
+                ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1100, 'old_price' => 2070, 'free_delivery' => true, 'sort_order' => 3],
+                ['label' => '৪ পিস', 'quantity' => 4, 'price' => 1450, 'old_price' => 2760, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 4],
             ]);
         }
 

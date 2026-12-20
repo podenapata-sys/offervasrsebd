@@ -187,10 +187,11 @@
         lp.addEventListener('submit', e => {
             e.preventDefault();
             const offer = lp.querySelector('input[name=offer_id]:checked');
-            const payload = Object.assign(readCustomer(lp), {
-                source: 'landing',
-                items: [{ product_id: +lp.dataset.ovOrder, offer_id: offer && offer.value ? +offer.value : null, qty: Math.max(1, +(lp.querySelector('[name=qty]')?.value || 1)) }],
-            });
+            const item = { product_id: +lp.dataset.ovOrder, offer_id: offer && offer.value ? +offer.value : null, qty: Math.max(1, +(lp.querySelector('[name=qty]')?.value || 1)) };
+            const colors = {};
+            lp.querySelectorAll('input[name^="colors["]').forEach(i => { if (+i.value > 0) colors[i.name.slice(7, -1)] = +i.value; });
+            if (Object.keys(colors).length) item.colors = colors;
+            const payload = Object.assign(readCustomer(lp), { source: 'landing', items: [item] });
             placeOrder(lp, document.getElementById('lp-submit') || lp.querySelector('button'), payload);
         });
     }

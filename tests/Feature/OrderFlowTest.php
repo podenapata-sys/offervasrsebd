@@ -100,6 +100,23 @@ class OrderFlowTest extends TestCase
         $this->assertSame(8, $p->fresh()->stock, 'a 2-piece bundle takes 2 units of stock');
     }
 
+    public function test_landing_colour_choice_must_match_pieces(): void
+    {
+        $p = $this->product(['colors' => [['name' => 'পিংক', 'hex' => '#ff7eb6'], ['name' => 'হলুদ', 'hex' => '#ffd43b']]]);
+        $three = $p->offers()->create(['label' => '৩ পিস', 'quantity' => 3, 'price' => 1250]);
+        $base = $this->customer(['offer_id' => $three->id, 'qty' => 1]);
+
+        // no colours, wrong total, unknown colour: all refused
+        $this->post("/lp/{$p->slug}/order", $base)->assertSessionHasErrors('colors');
+        $this->post("/lp/{$p->slug}/order", $base + ['colors' => ['পিংক' => 2]])->assertSessionHasErrors('colors');
+        $this->post("/lp/{$p->slug}/order", $base + ['colors' => ['পিংক' => 2, 'লাল' => 1]])->assertSessionHasErrors('colors');
+        $this->assertSame(0, Order::count());
+
+        // the same colour twice plus another one
+        $this->post("/lp/{$p->slug}/order", $base + ['colors' => ['পিংক' => 2, 'হলুদ' => 1]])->assertRedirect();
+        $this->assertStringContainsString('কালার: পিংক ×2, হলুদ ×1', Order::sole()->items->first()->name);
+    }
+
     public function test_landing_ignores_offer_from_another_product(): void
     {
         $p = $this->product();

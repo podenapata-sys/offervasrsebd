@@ -23,6 +23,7 @@ class LandingController extends Controller
         $data = $request->validate([
             'offer_id' => 'nullable|integer',
             'qty' => 'required|integer|min:1|max:20',
+            'colors' => 'nullable|array|max:10',
         ]);
 
         $offer = null;
@@ -30,11 +31,21 @@ class LandingController extends Controller
             $offer = $product->offers()->find($data['offer_id'] ?? 0) ?? $product->offers()->orderBy('sort_order')->first();
         }
 
+        $pieces = (int) $data['qty'] * max(1, (int) ($offer?->quantity ?? 1));
+        $colors = array_filter($data['colors'] ?? [], fn ($c) => (int) $c > 0);
+        if (OrderService::colorNames($product) && ! $colors) {
+            return back()->withInput()->withErrors(['colors' => 'কালার বাছুন।']);
+        }
+        $colorText = OrderService::colorText($product, $colors, $pieces);
+        if ($colorText === null) {
+            return back()->withInput()->withErrors(['colors' => "মোট {$pieces}টা কালার বাছুন।"]);
+        }
+
         if ($dup = $request->recentDuplicate()) {
             return redirect()->route('order.thanks', $dup->order_number);
         }
 
-        $order = OrderService::place(collect([OrderService::line($product, $offer, (int) $data['qty'])]), $request->customer(), 'landing');
+        $order = OrderService::place(collect([OrderService::line($product, $offer, (int) $data['qty'], $colorText)]), $request->customer(), 'landing');
         PlaceOrderRequest::remember($order);
 
         return redirect()->route('order.thanks', $order->order_number);

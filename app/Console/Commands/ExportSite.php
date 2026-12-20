@@ -174,6 +174,8 @@ class ExportSite extends Command
                 'old_price' => (int) $p->old_price,
                 'free_delivery' => (bool) $p->free_delivery,
                 'in_stock' => (bool) $p->in_stock,
+                'colors' => \App\Services\OrderService::colorNames($p),
+                'lp_url' => route('landing.show', $p),
                 'offers' => $p->offers->map(fn ($o) => [
                     'id' => $o->id,
                     'label' => $o->label,

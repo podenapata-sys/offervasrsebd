@@ -66,7 +66,8 @@
                             @endforeach
                         </div>
                     @endif
-                    <div class="d-flex align-items-center gap-3 mb-3">
+                    @php($pickColor = ! empty($product->colors))
+                    <div class="d-flex align-items-center gap-3 mb-3 {{ $pickColor ? 'd-none' : '' }}">
                         <span class="fw-semibold">পরিমাণ:</span>
                         <div class="ov-qty">
                             <button type="button" onclick="const i=this.nextElementSibling;i.value=Math.max(1,+i.value-1)" aria-label="Decrease">−</button>
@@ -75,8 +76,12 @@
                         </div>
                     </div>
                     <div class="d-grid gap-2">
-                        <button class="btn btn-ov btn-lg" name="buy_now" value="1" @disabled(! $product->in_stock)><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button>
-                        <button class="btn btn-ov-outline" @disabled(! $product->in_stock)><i class="bi bi-cart-plus"></i> কার্টে যোগ করুন</button>
+                        @if ($pickColor)
+                            <a class="btn btn-ov btn-lg" href="{{ route('landing.show', $product) }}#order"><i class="bi bi-palette-fill"></i> কালার বেছে অর্ডার করুন</a>
+                        @else
+                            <button class="btn btn-ov btn-lg" name="buy_now" value="1" @disabled(! $product->in_stock)><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button>
+                            <button class="btn btn-ov-outline" @disabled(! $product->in_stock)><i class="bi bi-cart-plus"></i> কার্টে যোগ করুন</button>
+                        @endif
                         <div class="row g-2">
                             @if ($settings['whatsapp'])
                                 <div class="col-sm-6"><a class="btn btn-wa w-100" target="_blank" rel="noopener" href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি এই পণ্যটি অর্ডার করতে চাই: '.$product->name.' – '.route('product.show', $product)) }}"><i class="bi bi-whatsapp"></i> WhatsApp এ অর্ডার</a></div>
@@ -130,7 +135,11 @@
 
 <div class="ov-sticky-buy d-md-none">
     <a class="btn btn-call" href="tel:{{ $settings['phone'] }}" style="flex: 0 0 56px"><i class="bi bi-telephone-fill"></i></a>
-    <button class="btn btn-ov" form="ov-buy-form" name="buy_now" value="1" @disabled(! $product->in_stock)><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button>
+    @if (! empty($product->colors))
+        <a class="btn btn-ov" href="{{ route('landing.show', $product) }}#order"><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</a>
+    @else
+        <button class="btn btn-ov" form="ov-buy-form" name="buy_now" value="1" @disabled(! $product->in_stock)><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button>
+    @endif
 </div>
 @endsection
 

@@ -13,11 +13,48 @@ use Illuminate\Support\Facades\Mail;
 
 class OrderService
 {
+    /** Colour names a product comes in, in order. */
+    public static function colorNames(Product $product): array
+    {
+        return collect($product->colors ?? [])->pluck('name')->filter()->values()->all();
+    }
+
+    /**
+     * Turn the buyer's colour choice ({name: count}) into text such as "পিংক ×2, হলুদ ×1".
+     * Returns '' when no choice was sent, null when the choice does not fit the product or the number of pieces.
+     */
+    public static function colorText(Product $product, mixed $colors, int $pieces): ?string
+    {
+        if (blank($colors)) {
+            return '';
+        }
+        $allowed = self::colorNames($product);
+        if (! is_array($colors) || ! $allowed) {
+            return null;
+        }
+        $parts = [];
+        $sum = 0;
+        foreach ($colors as $name => $count) {
+            if (! in_array($name, $allowed, true) || ! is_numeric($count) || (int) $count != $count || $count < 0) {
+                return null;
+            }
+            if ($count > 0) {
+                $parts[] = $name.' ×'.(int) $count;
+                $sum += (int) $count;
+            }
+        }
+
+        return $sum === $pieces ? implode(', ', $parts) : null;
+    }
+
     /** Build a priced line. qty = how many times the product (or bundle) is bought. */
-    public static function line(Product $product, ?ProductOffer $offer, int $qty): array
+    public static function line(Product $product, ?ProductOffer $offer, int $qty, string $colorText = ''): array
     {
         $unit = $offer ? $offer->price : $product->price;
         $name = $offer ? $product->name.' ('.$offer->label.')' : $product->name;
+        if ($colorText !== '') {
+            $name .= ' – কালার: '.$colorText;
+        }
 
         return [
             'product' => $product,

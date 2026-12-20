@@ -7,6 +7,7 @@
     $cheapest = $offers->sortBy('price')->first();
     $shipping = ['inside_dhaka' => (int) $settings['shipping_inside_dhaka'], 'outside_dhaka' => (int) $settings['shipping_outside_dhaka']];
     $bullets = $product->lp_bullets ?: [];
+    $colors = collect($product->colors ?? [])->filter(fn ($c) => filled($c['name'] ?? null))->values()->all();
     $features = $product->lp_features ?: [
         ['icon' => 'bi-patch-check-fill', 'title' => '১০০% কোয়ালিটি', 'text' => 'যেমন ছবিতে দেখছেন, ঠিক তেমনই পাবেন।'],
         ['icon' => 'bi-cash-coin', 'title' => 'ক্যাশ অন ডেলিভারি', 'text' => 'পণ্য হাতে পেয়ে, দেখে তারপর টাকা দিন।'],
@@ -46,43 +47,114 @@
     </div>
 </header>
 
-{{-- HERO --}}
-<section class="lp-hero">
+{{-- HERO: product intro + package & colour picker --}}
+<section class="lp-hero" id="order">
     <div class="container-lg">
-        <div class="row g-4 align-items-center">
-            <div class="col-lg-6 order-2 order-lg-1">
-                <span class="lp-pill"><i class="bi bi-patch-check-fill"></i> ১০০% গ্যারান্টি · ক্যাশ অন ডেলিভারি</span>
-                <h1 class="lp-title">{{ $product->lp_headline ?: $product->name }}</h1>
-                @if ($product->lp_subheadline)<p class="lp-lead">{{ $product->lp_subheadline }}</p>@endif
-                @if ($bullets)
-                    <ul class="lp-bullets">
-                        @foreach ($bullets as $b)<li>{{ $b }}</li>@endforeach
-                    </ul>
-                @endif
-                <div class="lp-price font-en">
-                    <span class="now">৳{{ number_format($cheapest->price) }}</span>
-                    @if ($cheapest->old_price > $cheapest->price)
-                        <span class="was">৳{{ number_format($cheapest->old_price) }}</span>
-                        <span class="off">৳{{ number_format($cheapest->old_price - $cheapest->price) }} সাশ্রয়</span>
+        <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" data-ov-order="{{ $product->id }}">
+            @csrf
+            <input type="hidden" name="qty" value="1">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-6">
+                    <span class="lp-pill"><i class="bi bi-patch-check-fill"></i> ১০০% গ্যারান্টি · ক্যাশ অন ডেলিভারি</span>
+                    <h1 class="lp-title">{{ $product->lp_headline ?: $product->name }}</h1>
+                    @if ($product->lp_subheadline)<p class="lp-lead">{{ $product->lp_subheadline }}</p>@endif
+                    <div class="lp-price font-en">
+                        <span class="now">৳{{ number_format($cheapest->price) }}</span>
+                        @if ($cheapest->old_price > $cheapest->price)
+                            <span class="was">৳{{ number_format($cheapest->old_price) }}</span>
+                            <span class="off">৳{{ number_format($cheapest->old_price - $cheapest->price) }} সাশ্রয়</span>
+                        @endif
+                    </div>
+                    @if ($bullets)
+                        <ul class="lp-bullets mt-3 d-none d-lg-grid">
+                            @foreach ($bullets as $b)<li>{{ $b }}</li>@endforeach
+                        </ul>
                     @endif
+                    <div class="lp-mini-trust">
+                        <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
+                        <span><i class="bi bi-truck"></i> ২টা বা বেশি নিলে ফ্রি ডেলিভারি</span>
+                        <span><i class="bi bi-arrow-repeat"></i> ৭ দিনে রিটার্ন</span>
+                    </div>
+                    <div class="d-none d-lg-flex gap-2 mt-4">
+                        <a href="tel:{{ $settings['phone'] }}" class="lp-btn-call"><i class="bi bi-telephone-fill"></i> কল করে অর্ডার</a>
+                        @if ($settings['whatsapp'])<a href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি অর্ডার করতে চাই: '.$product->name) }}" class="lp-btn-wa" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>@endif
+                    </div>
                 </div>
-                <div class="d-flex align-items-center gap-2 mt-3">
-                    <a href="#order" class="lp-cta"><span>এখনই অর্ডার করুন</span><b class="font-en">৳{{ number_format($cheapest->price) }}</b></a>
-                    <a href="tel:{{ $settings['phone'] }}" class="lp-call-round" aria-label="Call"><i class="bi bi-telephone-fill"></i></a>
-                </div>
-                <div class="lp-mini-trust">
-                    <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
-                    <span><i class="bi bi-truck"></i> সারা দেশে ডেলিভারি</span>
+
+                <div class="col-lg-6">
+                    <div class="lp-order lp-pick">
+                        <div class="lp-step"><span>১</span> প্যাকেজ বেছে নিন</div>
+                        <div class="d-grid gap-3 lp-offers">
+                            @foreach ($offers as $o)
+                                @php($pcs = max(1, (int) $o->quantity))
+                                <label class="lp-offer {{ $o->free_delivery ? 'is-free' : '' }}">
+                                    @if ($o->free_delivery)<span class="lp-free-tag"><i class="bi bi-truck"></i> ফ্রি ডেলিভারি</span>@endif
+                                    <input type="radio" name="offer_id" value="{{ $o->id }}" data-price="{{ $o->price }}" data-pieces="{{ $pcs }}" data-free="{{ $o->free_delivery ? 1 : 0 }}" data-label="{{ $o->label }}" @checked($o === $selected || ($o->id && $selected && $o->id === $selected->id))>
+                                    @if ($product->image)
+                                        <img src="{{ $product->image_url }}" alt="" width="56" height="56">
+                                    @else
+                                        <span class="lp-pcs font-en">{{ $pcs }}<small>পিস</small></span>
+                                    @endif
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="lbl">{{ $o->label }}@if ($pcs > 1) <span class="lp-each font-en">(৳{{ number_format(round($o->price / $pcs)) }}/পিস)</span>@endif</div>
+                                        <div class="price font-en"><span class="now">৳{{ number_format($o->price) }}</span>@if ($o->old_price > $o->price)<span class="was">৳{{ number_format($o->old_price) }}</span>@endif</div>
+                                        @if ($o->badge)<span class="lp-badge">{{ $o->badge }}</span>@endif
+                                    </div>
+                                    <span class="lp-check"><i class="bi bi-check-lg"></i></span>
+                                </label>
+                            @endforeach
+                        </div>
+
+                        @if ($colors)
+                            <div class="lp-colors" id="lp-colors">
+                                <div class="lp-colors-head">
+                                    <span><i class="bi bi-palette-fill"></i> কালার বাছুন</span>
+                                    <span class="lp-color-need" id="lp-color-need"></span>
+                                </div>
+                                @foreach ($colors as $c)
+                                    <div class="lp-color" data-color="{{ $c['name'] }}">
+                                        <span class="sw" style="--c: {{ preg_match('/^#[0-9a-fA-F]{3,8}$/', $c['hex'] ?? '') ? $c['hex'] : '#22c4f0' }}"></span>
+                                        <span class="nm">{{ $c['name'] }}</span>
+                                        <div class="lp-qty">
+                                            <button type="button" data-c="-1" aria-label="{{ $c['name'] }} কমান">−</button>
+                                            <input type="number" name="colors[{{ $c['name'] }}]" value="{{ $loop->first ? max(1, (int) $selected->quantity) : 0 }}" min="0" readonly aria-label="{{ $c['name'] }}">
+                                            <button type="button" data-c="1" aria-label="{{ $c['name'] }} বাড়ান"><i class="bi bi-plus-lg"></i></button>
+                                        </div>
+                                    </div>
+                                @endforeach
+                                @error('colors')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
+                            </div>
+                        @endif
+                        <a href="#lp-info" class="lp-cta w-100 mt-3 d-lg-none"><span>পরের ধাপ: আপনার তথ্য</span><b class="font-en lp-total-chip">৳0</b></a>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-6 order-1 order-lg-2">
-                <div class="lp-hero-img">
-                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="700" height="700">
-                    <span class="chip c1">❄️ শীতে উষ্ণ আরাম</span>
-                    <span class="chip c2">🧡 নরম ও আরামদায়ক</span>
+
+            <div class="lp-order mt-4" id="lp-info">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="lp-step"><span>২</span> আপনার তথ্য</div>
+                        @include('partials.customer-fields')
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="lp-step"><span>৩</span> অর্ডার সারাংশ</div>
+                        <div class="lp-summary">
+                            <div class="pb-2 mb-2 border-bottom small">
+                                <div class="fw-semibold">{{ $product->lp_headline ?: $product->name }}</div>
+                                <span class="text-muted" id="lp-sum-label">{{ $selected->label }}</span>
+                                <div class="text-muted" id="lp-sum-colors"></div>
+                            </div>
+                            <div class="row-line"><span>সাবটোটাল</span><span class="font-en" id="lp-sub">৳0</span></div>
+                            <div class="row-line"><span>ডেলিভারি চার্জ</span><span class="font-en" id="lp-ship">৳0</span></div>
+                            <div class="row-line grand"><span>সর্বমোট</span><span class="font-en" id="lp-total">৳0</span></div>
+                        </div>
+                        <button class="lp-cta w-100 mt-3" id="lp-submit"><span><i class="bi bi-bag-check-fill"></i> অর্ডার কনফার্ম করুন</span><b class="font-en lp-total-chip" id="lp-total-btn">৳0</b></button>
+                        <p class="small text-muted text-center mt-2 mb-0"><i class="bi bi-shield-lock"></i> আপনার তথ্য সম্পূর্ণ নিরাপদ · পণ্য হাতে পেয়ে টাকা দিন</p>
+                    </div>
                 </div>
             </div>
-        </div>
+        </form>
     </div>
 </section>
 
@@ -113,16 +185,21 @@
         <div class="container-lg">
             <div class="lp-specs">
                 <div class="row g-4 align-items-center">
-                    <div class="col-md-5">
-                        <div class="lp-specs-img"><img src="{{ $product->gallery_urls[1] ?? $product->image_url }}" alt="{{ $product->name }}" loading="lazy"></div>
-                    </div>
-                    <div class="col-md-7">
+                    @if ($product->image)
+                        <div class="col-md-5">
+                            <div class="lp-specs-img"><img src="{{ $product->gallery_urls[1] ?? $product->image_url }}" alt="{{ $product->name }}" loading="lazy"></div>
+                        </div>
+                    @endif
+                    <div class="{{ $product->image ? 'col-md-7' : 'col-lg-10 mx-auto' }}">
                         <h2 class="lp-h2 text-white mb-3">{{ $product->lp_specs ? 'স্পেসিফিকেশন' : 'পণ্যের বিবরণ' }}</h2>
                         @if ($product->lp_specs)
                             <table class="w-100">
                                 @foreach ($product->lp_specs as $s)
                                     <tr><td>{{ $s['label'] }}</td><td>{{ $s['value'] }}</td></tr>
                                 @endforeach
+                                @if ($colors)
+                                    <tr><td>কালার</td><td>{{ collect($colors)->pluck('name')->implode(', ') }}</td></tr>
+                                @endif
                             </table>
                         @else
                             <div class="lp-desc">{!! clean_html(\Illuminate\Support\Str::limit(strip_tags($product->description, '<p><br><ul><li><strong><b>'), 1200)) !!}</div>
@@ -152,88 +229,22 @@
     </section>
 @endif
 
-{{-- ORDER --}}
-<section class="lp-section lp-order-wrap" id="order">
-    <div class="container-lg">
-        <div class="text-center mb-3">
-            <h2 class="lp-h2">আজই অর্ডার করুন</h2>
-            <p class="lp-sub">অর্ডার কনফার্ম করতে নিচের ফর্মটি পূরণ করুন — আমরা কল করে নিশ্চিত করব</p>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <span class="lp-chip"><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
-                <span class="lp-chip"><i class="bi bi-truck"></i> দ্রুত ডেলিভারি</span>
-                <span class="lp-chip"><i class="bi bi-telephone"></i> কল করে অর্ডার</span>
-            </div>
+{{-- FAQ + CONTACT --}}
+<section class="lp-section pt-0">
+    <div class="container-lg" style="max-width: 860px">
+        <h2 class="lp-h2 text-center mb-3">সাধারণ প্রশ্ন</h2>
+        <div class="accordion lp-faq mb-4" id="lp-faq">
+            @foreach ($faqs as $f)
+                <div class="accordion-item">
+                    <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ $loop->index }}">{{ $f['q'] }}</button></h3>
+                    <div id="faq{{ $loop->index }}" class="accordion-collapse collapse" data-bs-parent="#lp-faq"><div class="accordion-body small">{{ $f['a'] }}</div></div>
+                </div>
+            @endforeach
         </div>
-
-        <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" class="lp-order" data-ov-order="{{ $product->id }}">
-            @csrf
-            <div class="row g-4">
-                <div class="col-lg-7">
-                    <div class="lp-step"><span>১</span> প্যাকেজ বেছে নিন <small>পছন্দের প্যাকেজে ক্লিক করুন</small></div>
-                    <div class="d-grid gap-3 mb-3 lp-offers">
-                        @foreach ($offers as $o)
-                            <label class="lp-offer {{ $o->free_delivery ? 'is-free' : '' }}">
-                                @if ($o->free_delivery)<span class="lp-free-tag"><i class="bi bi-truck"></i> ফ্রি ডেলিভারি</span>@endif
-                                <input type="radio" name="offer_id" value="{{ $o->id }}" data-price="{{ $o->price }}" data-pieces="{{ max(1, (int) $o->quantity) }}" data-free="{{ $o->free_delivery ? 1 : 0 }}" data-label="{{ $o->label }}" @checked($o === $selected || ($o->id && $selected && $o->id === $selected->id))>
-                                <img src="{{ $product->image_url }}" alt="" width="56" height="56">
-                                <div class="flex-grow-1 min-w-0">
-                                    <div class="lbl">{{ $product->lp_headline ?: $product->name }}@if ($offers->count() > 1 || $o->id) <span class="text-muted">({{ $o->label }})</span>@endif</div>
-                                    <div class="price font-en"><span class="now">৳{{ number_format($o->price) }}</span>@if ($o->old_price > $o->price)<span class="was">৳{{ number_format($o->old_price) }}</span>@endif</div>
-                                    @if ($o->badge)<span class="lp-badge">{{ $o->badge }}</span>@endif
-                                </div>
-                                <span class="lp-check"><i class="bi bi-check-lg"></i></span>
-                            </label>
-                        @endforeach
-                    </div>
-                    <div class="d-flex align-items-center gap-3 mb-4">
-                        <span class="fw-semibold">পরিমাণ:</span>
-                        <div class="lp-qty">
-                            <button type="button" data-step="-1" aria-label="Decrease">−</button>
-                            <input type="number" name="qty" id="lp-qty" value="{{ old('qty', 1) }}" min="1" max="20" aria-label="Quantity">
-                            <button type="button" data-step="1" aria-label="Increase">+</button>
-                        </div>
-                    </div>
-
-                    <div class="lp-step"><span>২</span> আপনার তথ্য</div>
-                    @include('partials.customer-fields')
-                    <input type="text" name="website" tabindex="-1" autocomplete="off" class="d-none" aria-hidden="true">
-
-                    <div class="lp-step mt-2"><span>৩</span> অর্ডার সারাংশ</div>
-                    <div class="lp-summary">
-                        <div class="d-flex gap-2 align-items-center pb-2 mb-2 border-bottom">
-                            <img src="{{ $product->image_url }}" alt="" width="44" height="44" class="rounded-2" style="object-fit: cover">
-                            <div class="small flex-grow-1"><div class="fw-semibold">{{ $product->name }}</div><span class="text-muted" id="lp-sum-label">{{ $selected->label }}</span> <span class="font-en text-muted">× <span id="lp-sum-qty">1</span></span></div>
-                        </div>
-                        <div class="row-line"><span>সাবটোটাল</span><span class="font-en" id="lp-sub">৳0</span></div>
-                        <div class="row-line"><span>ডেলিভারি চার্জ</span><span class="font-en" id="lp-ship">৳0</span></div>
-                        <div class="row-line grand"><span>সর্বমোট</span><span class="font-en" id="lp-total">৳0</span></div>
-                    </div>
-                    <button class="lp-cta w-100 mt-3" id="lp-submit"><span><i class="bi bi-bag-check-fill"></i> অর্ডার কনফার্ম করুন</span><b class="font-en" id="lp-total-btn">৳0</b></button>
-                    <p class="small text-muted text-center mt-2 mb-0"><i class="bi bi-shield-lock"></i> আপনার তথ্য সম্পূর্ণ নিরাপদ · পণ্য হাতে পেয়ে টাকা দিন</p>
-                </div>
-
-                <div class="col-lg-5">
-                    <div class="lp-side">
-                        <div class="lp-side-product">
-                            <img src="{{ $product->image_url }}" alt="" width="72" height="72">
-                            <div><div class="fw-semibold">{{ $product->lp_headline ?: $product->name }}</div><div class="price font-en"><span class="now">৳{{ number_format($cheapest->price) }}</span>@if ($cheapest->old_price > $cheapest->price)<span class="was">৳{{ number_format($cheapest->old_price) }}</span>@endif</div></div>
-                        </div>
-                        <div class="lp-or"><span>অথবা</span></div>
-                        <a href="tel:{{ $settings['phone'] }}" class="lp-btn-call w-100"><i class="bi bi-telephone-fill"></i> কল করে অর্ডার করুন</a>
-                        @if ($settings['whatsapp'])<a href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি অর্ডার করতে চাই: '.$product->name) }}" class="lp-btn-wa w-100 mt-2" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp এ অর্ডার</a>@endif
-
-                        <div class="accordion lp-faq mt-4" id="lp-faq">
-                            @foreach ($faqs as $f)
-                                <div class="accordion-item">
-                                    <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ $loop->index }}">{{ $f['q'] }}</button></h3>
-                                    <div id="faq{{ $loop->index }}" class="accordion-collapse collapse" data-bs-parent="#lp-faq"><div class="accordion-body small">{{ $f['a'] }}</div></div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
+        <div class="row g-2">
+            <div class="col-sm-6"><a href="tel:{{ $settings['phone'] }}" class="lp-btn-call w-100"><i class="bi bi-telephone-fill"></i> কল করে অর্ডার করুন</a></div>
+            @if ($settings['whatsapp'])<div class="col-sm-6"><a href="https://wa.me/{{ $settings['whatsapp'] }}?text={{ rawurlencode('আমি অর্ডার করতে চাই: '.$product->name) }}" class="lp-btn-wa w-100" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp এ অর্ডার</a></div>@endif
+        </div>
     </div>
 </section>
 
@@ -246,35 +257,94 @@
 
 <div class="lp-sticky d-lg-none">
     <a href="tel:{{ $settings['phone'] }}" class="lp-call-round" aria-label="Call"><i class="bi bi-telephone-fill"></i></a>
-    <a href="#order" class="lp-cta flex-grow-1"><span>এখনই অর্ডার করুন</span><b class="font-en">৳{{ number_format($cheapest->price) }}</b></a>
+    <a href="#lp-info" class="lp-cta flex-grow-1"><span>অর্ডার করুন</span><b class="font-en lp-total-chip">৳{{ number_format($cheapest->price) }}</b></a>
 </div>
 
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}" defer></script>
 <script>
 ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @json($product->name), content_type: 'product', value: {{ $cheapest->price }}, currency: 'BDT' });
 (function () {
-    const form = document.getElementById('lp-form'), qty = document.getElementById('lp-qty');
+    const form = document.getElementById('lp-form');
     const freeMin = {{ $freeMin }}, freeQty = {{ $freeQty }}, productFree = {{ $product->free_delivery ? 'true' : 'false' }};
     const fmt = n => '৳' + n.toLocaleString('en');
+    const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    const colorRows = [...form.querySelectorAll('.lp-color')];
+    const needEl = document.getElementById('lp-color-need');
     let tracked = false;
+    const offer = () => form.querySelector('input[name=offer_id]:checked') || form.querySelector('input[name=offer_id]');
+    const pieces = () => +offer().dataset.pieces || 1;
+    const count = r => +r.querySelector('input').value || 0;
+    const setCount = (r, n) => { r.querySelector('input').value = n; };
+    const colorSum = () => colorRows.reduce((a, r) => a + count(r), 0);
+
+    // Keep the colour total equal to the pieces in the chosen package
+    function fitColors() {
+        if (!colorRows.length) return;
+        let diff = pieces() - colorSum();
+        if (diff > 0) {
+            const r = colorRows.find(x => count(x) > 0) || colorRows[0];
+            setCount(r, count(r) + diff);
+        }
+        for (let i = colorRows.length - 1; i >= 0 && diff < 0; i--) {
+            const take = Math.min(count(colorRows[i]), -diff);
+            setCount(colorRows[i], count(colorRows[i]) - take); diff += take;
+        }
+    }
+    function colorsOk() { return !colorRows.length || colorSum() === pieces(); }
+    function colorText() {
+        return colorRows.filter(r => count(r) > 0).map(r => r.dataset.color + ' ×' + count(r)).join(', ');
+    }
+    function paintColors() {
+        if (!colorRows.length) return;
+        const left = pieces() - colorSum();
+        colorRows.forEach(r => {
+            r.classList.toggle('on', count(r) > 0);
+            r.querySelector('[data-c="-1"]').disabled = count(r) === 0;
+        });
+        needEl.classList.toggle('bad', left !== 0);
+        needEl.textContent = left > 0 ? 'আরও ' + bn(left) + 'টা কালার বাছুন' : (left < 0 ? bn(-left) + 'টা কমান' : '✓ ' + bn(pieces()) + 'টা কালার বাছা হয়েছে');
+        document.getElementById('lp-sum-colors').textContent = colorText() ? 'কালার: ' + colorText() : '';
+    }
+    colorRows.forEach(r => r.addEventListener('click', e => {
+        const b = e.target.closest('button[data-c]');
+        if (!b) return;
+        if (b.dataset.c === '-1') { if (count(r) > 0) setCount(r, count(r) - 1); }
+        else {
+            if (colorSum() >= pieces()) {
+                // full: move one piece over from the colour that has the most
+                const from = colorRows.filter(x => x !== r && count(x) > 0).sort((x, y) => count(y) - count(x))[0];
+                if (!from) return;
+                setCount(from, count(from) - 1);
+            }
+            setCount(r, count(r) + 1);
+        }
+        paintColors();
+    }));
+
     function recalc() {
-        const o = form.querySelector('input[name=offer_id]:checked') || form.querySelector('input[name=offer_id]');
+        const o = offer();
         const z = form.querySelector('input[name=shipping_zone]:checked');
-        const q = Math.max(1, Math.min(20, +qty.value || 1)); qty.value = q;
-        const sub = (+o.dataset.price) * q;
-        const free = o.dataset.free === '1' || productFree || (freeMin > 0 && sub >= freeMin) || (freeQty > 0 && (+o.dataset.pieces || 1) * q >= freeQty);
+        const sub = +o.dataset.price;
+        const free = o.dataset.free === '1' || productFree || (freeMin > 0 && sub >= freeMin) || (freeQty > 0 && pieces() >= freeQty);
         const ship = free ? 0 : (z ? +z.dataset.shipping : 0);
         document.getElementById('lp-sub').textContent = fmt(sub);
         document.getElementById('lp-ship').textContent = ship ? fmt(ship) : 'ফ্রি';
         document.getElementById('lp-total').textContent = fmt(sub + ship);
-        const tb = document.getElementById('lp-total-btn'); if (tb) tb.textContent = fmt(sub + ship);
+        document.querySelectorAll('.lp-total-chip').forEach(el => { el.textContent = fmt(sub + ship); });
         document.getElementById('lp-sum-label').textContent = o.dataset.label;
-        document.getElementById('lp-sum-qty').textContent = q;
         form.querySelectorAll('.ov-zone input').forEach(r => r.nextElementSibling.querySelector('small').textContent = free ? 'ফ্রি' : (r.dataset.shipping > 0 ? fmt(+r.dataset.shipping) : 'ফ্রি'));
+        paintColors();
         return sub + ship;
     }
+    form.querySelectorAll('input[name=offer_id]').forEach(r => r.addEventListener('change', () => { fitColors(); recalc(); }));
     form.addEventListener('change', recalc);
-    form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { qty.value = +qty.value + (+b.dataset.step); recalc(); }));
+    // Block the order (both here and in the static-site script) until the colours add up
+    form.addEventListener('submit', e => {
+        if (colorsOk()) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        paintColors();
+        document.getElementById('lp-colors').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, true);
     form.addEventListener('focusin', () => { if (!tracked) { tracked = true; ovTrack('InitiateCheckout', { value: recalc(), currency: 'BDT', content_ids: ['{{ $product->id }}'] }); } });
     @unless (static_site())
     form.addEventListener('submit', e => {
@@ -284,7 +354,7 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
     });
     @endunless
     form.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => document.getElementById('ov-trx')?.classList.toggle('d-none', r.value === 'cod')));
-    recalc();
+    fitColors(); recalc();
     // Daily countdown to midnight (Dhaka time) for "today's offer"
     const cd = document.querySelector('[data-countdown]');
     if (cd) {
@@ -299,7 +369,7 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
         tick(); setInterval(tick, 1000);
     }
     @if ($errors->any())
-        document.getElementById('order').scrollIntoView();
+        document.getElementById('{{ $errors->has('colors') ? 'lp-colors' : 'lp-info' }}')?.scrollIntoView();
     @endif
 })();
 </script>

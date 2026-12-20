@@ -158,3 +158,25 @@
 
 .lp-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1035; display: flex; gap: .5rem; align-items: center; padding: .6rem .75rem; background: rgba(243, 251, 255, .95); backdrop-filter: blur(8px); box-shadow: 0 -6px 20px rgba(6, 42, 71, .12); }
 .lp-sticky .lp-cta { min-width: 0; animation: none; }
+
+/* package picker in the hero */
+.lp-pick { position: relative; }
+@media (min-width: 992px) { .lp-pick { margin-top: .25rem; } }
+.lp-pcs { width: 56px; height: 56px; flex: none; border-radius: 14px; display: grid; place-content: center; text-align: center; color: #fff; font-weight: 800; font-size: 1.35rem; line-height: 1;
+    background-image: var(--lp-gloss), var(--lp-grad); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 14px rgba(20, 116, 196, .28); }
+.lp-pcs small { display: block; font-size: .62rem; font-weight: 600; font-family: 'Hind Siliguri', sans-serif; margin-top: .15rem; }
+.lp-each { color: var(--lp-muted); font-weight: 500; font-size: .8rem; }
+
+/* colour picker */
+.lp-colors { margin-top: 1rem; padding: 1rem; border-radius: 16px; background: linear-gradient(180deg, #f4fbff, #e8f6fd); border: 1px solid #cfe9f6; }
+.lp-colors-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; font-weight: 700; color: var(--lp-navy); margin-bottom: .6rem; }
+.lp-colors-head i { color: var(--lp-blue); }
+.lp-color-need { font-size: .82rem; font-weight: 700; color: #0c8a5f; background: #ddf7ec; padding: .15rem .6rem; border-radius: 999px; }
+.lp-color-need.bad { color: #c2362b; background: #ffe5e1; }
+.lp-color { display: flex; align-items: center; gap: .7rem; padding: .5rem .6rem; border-radius: 12px; background: #fff; border: 2px solid transparent; transition: border-color .15s; }
+.lp-color + .lp-color { margin-top: .5rem; }
+.lp-color.on { border-color: var(--lp-cyan); box-shadow: 0 4px 12px rgba(34, 196, 240, .15); }
+.lp-color .sw { width: 30px; height: 30px; border-radius: 50%; flex: none; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .75) 0 18%, rgba(255, 255, 255, 0) 42%), var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(6, 42, 71, .2), 0 3px 8px rgba(6, 42, 71, .2); }
+.lp-color .nm { flex: 1; font-weight: 600; }
+.lp-color .lp-qty button:disabled { opacity: .35; }
+.lp-color .lp-qty button[data-c="1"] { color: #fff; background-image: var(--lp-gloss), var(--lp-grad); border-radius: 50%; width: 30px; height: 30px; margin: 3px; display: grid; place-items: center; font-size: .9rem; }

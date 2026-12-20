@@ -93,6 +93,12 @@ class ProductResource extends Resource
                             Forms\Components\Toggle::make('free_delivery')->inline(false),
                             Forms\Components\Toggle::make('is_default')->label('Pre-selected')->inline(false),
                         ])->columns(4)->addActionLabel('Add offer')->defaultItems(0),
+                    Forms\Components\Repeater::make('colors')->label('Colours')
+                        ->helperText('Buyers pick a colour for every piece on the landing page (e.g. 3-piece bundle: 2 pink + 1 yellow). Leave empty for no colour choice.')
+                        ->schema([
+                            Forms\Components\TextInput::make('name')->label('Colour name')->required()->placeholder('পিংক')->maxLength(30),
+                            Forms\Components\ColorPicker::make('hex')->label('Swatch')->default('#22c4f0'),
+                        ])->columns(2)->defaultItems(0)->reorderable()->addActionLabel('Add colour'),
                 ]),
 
                 Forms\Components\Tabs\Tab::make('Landing page')->icon('heroicon-o-megaphone')->schema([
