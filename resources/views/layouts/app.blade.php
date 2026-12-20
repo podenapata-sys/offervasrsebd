@@ -18,7 +18,7 @@
         <div class="inner">
             <a class="ov-logo d-flex align-items-center gap-2" href="{{ route('home') }}">
                 <img src="{{ asset('images/logo2-256.webp') }}" alt="{{ $settings['site_name'] }}" width="54" height="54">
-                <span class="name d-none d-sm-block">{{ $settings['site_name'] }}<small>{{ $settings['tagline'] }}</small></span>
+                <span class="name">{{ $settings['site_name'] }}<small>{{ $settings['tagline'] }}</small></span>
             </a>
             <form class="ov-search" action="{{ route('search') }}" role="search">
                 <input class="form-control" type="search" name="q" value="{{ $q ?? '' }}" placeholder="পণ্য সার্চ করুন..." aria-label="Search">
