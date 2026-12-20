@@ -18,7 +18,7 @@
                         <a href="{{ $b->link ? (str_starts_with($b->link, 'http') ? $b->link : url($b->link)) : '#' }}">
                             <picture>
                                 <source media="(max-width: 575.98px)" srcset="{{ $b->mobile_image_url }}">
-                                <img src="{{ $b->image_url }}" alt="{{ $b->title }}" @if(! $loop->first) loading="lazy" @endif width="1600" height="560">
+                                <img src="{{ $b->image_url }}" alt="{{ $b->title }}" @if(! $loop->first) loading="lazy" @endif width="2000" height="744">
                             </picture>
                         </a>
                     </div>

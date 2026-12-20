@@ -33,17 +33,15 @@ class LineupSeeder extends Seeder
             ['q' => 'পছন্দ না হলে কী করব?', 'a' => '৭ দিনের মধ্যে সহজ রিটার্ন/এক্সচেঞ্জ সুবিধা আছে।'],
         ];
 
-        // 1. Cat sleeping bag (keeps its photo and landing content from CatalogSeeder)
+        // 1. Cat sleeping bag (keeps its landing content from CatalogSeeder)
         Product::where('sku', 'QS-372')->update(['is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30]);
 
-        // 2. 3-in-1 winter hood – the old photo carries another shop's name and phone, so it uses a plain branded tile until real photos arrive
+        // 2. 3-in-1 winter hood
         $hood = Product::where('sku', 'QS-363')->first();
         if ($hood) {
             $hood->forceFill([
                 'name' => '3-in-1 Winter Hood (মাস্ক + হুড + স্কার্ফ)',
                 'slug' => '3-in-1-winter-hood',
-                'image' => $this->image('hood-3in1.webp', 'products/hood-3in1.webp'),
-                'gallery' => null,
                 'price' => 490,
                 'old_price' => 690,
                 'short_description' => 'মাস্ক, হুড আর স্কার্ফ – তিনটি একসাথে। শীত ও বাতাস থেকে মাথা, কান, মুখ ও ঘাড়ের সম্পূর্ণ সুরক্ষা।',
@@ -75,14 +73,13 @@ class LineupSeeder extends Seeder
             ]);
         }
 
-        // 3. Winter hand gloves – new product with a branded tile, no photo yet. Hidden until its price is set in the admin.
+        // 3. Winter hand gloves – hidden until its price is set in the admin.
         $gloves = Product::firstOrNew(['sku' => 'OV-GLOVES']);
         if (! $gloves->exists) {
             $gloves->forceFill([
                 'category_id' => $hood?->category_id,
                 'name' => 'Winter Hand Gloves',
                 'slug' => 'winter-hand-gloves',
-                'image' => $this->image('winter-gloves.webp', 'products/winter-gloves.webp'),
                 'price' => 0,
                 'old_price' => 0,
                 'short_description' => 'শীতে হাত রাখুন উষ্ণ ও নিরাপদ। নরম আস্তরণ, ভালো গ্রিপ – বাইক চালানো ও দৈনন্দিন ব্যবহারে উপযোগী।',
@@ -107,9 +104,13 @@ class LineupSeeder extends Seeder
             ])->save();
         }
 
-        // Home banners: the old ones showed products that are now hidden.
+        // No product photos until the owner uploads real ones (old photos belonged to another shop).
+        // The store shows the branded placeholder instead.
+        Product::whereIn('sku', self::LIVE_SKUS)->update(['image' => null, 'gallery' => null]);
+
+        // Home banner: the owner's hero image only.
         Banner::query()->update(['is_active' => false]);
-        $this->image('winter-offer.webp', 'banners/winter-offer.webp');
-        Banner::updateOrCreate(['image' => 'banners/winter-offer.webp'], ['title' => 'Winter offer', 'link' => '/hot-deals', 'is_active' => true, 'sort_order' => 1]);
+        $this->image('hero-main.webp', 'banners/hero-main.webp');
+        Banner::updateOrCreate(['image' => 'banners/hero-main.webp'], ['title' => 'একটার বেশি অর্ডারে ফ্রি ডেলিভারি', 'mobile_image' => null, 'link' => '/products', 'is_active' => true, 'sort_order' => 1]);
     }
 }

@@ -44,7 +44,8 @@ class ExportSite extends Command
             $this->warn('No Order Apps Script URL set: the exported site will show your phone number instead of taking orders.');
         }
 
-        $this->out = base_path($this->option('out'));
+        $out = $this->option('out');
+        $this->out = str_starts_with($out, '/') ? rtrim($out, '/') : base_path($out);
         $fs->ensureDirectoryExists($this->out);
         $fs->cleanDirectory($this->out);
 
