@@ -47,7 +47,7 @@ class PlaceOrderRequest extends FormRequest
         return [
             'customer_name.required' => 'আপনার নাম লিখুন।',
             'phone.required' => 'মোবাইল নম্বর লিখুন।',
-            'phone.regex' => 'সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন 017XXXXXXXX)।',
+            'phone.regex' => 'সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন 01632932249)।',
             'address.required' => 'সম্পূর্ণ ঠিকানা লিখুন।',
             'address.min' => 'ঠিকানা আরও বিস্তারিত লিখুন (এলাকা, থানা, জেলা)।',
             'shipping_zone.required' => 'ডেলিভারি এলাকা নির্বাচন করুন।',

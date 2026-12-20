@@ -7,7 +7,7 @@
 </div>
 <div class="mb-3">
     <label class="form-label" for="phone">মোবাইল নম্বর <span class="text-danger">*</span></label>
-    <input class="form-control font-en @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" placeholder="01XXXXXXXXX" required inputmode="tel" maxlength="20" autocomplete="tel">
+    <input class="form-control font-en @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" placeholder="01632932249" required inputmode="tel" maxlength="20" autocomplete="tel">
     @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
 </div>
 <div class="mb-3">

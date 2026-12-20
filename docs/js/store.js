@@ -125,7 +125,7 @@
     function validate(d) {
         const err = {};
         if (!d.customer_name || d.customer_name.length < 2) err.customer_name = 'আপনার নাম লিখুন।';
-        if (!/^01[3-9]\d{8}$/.test(d.phone)) err.phone = 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন 01XXXXXXXXX)।';
+        if (!/^01[3-9]\d{8}$/.test(d.phone)) err.phone = 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন 01632932249)।';
         if (!d.address || d.address.length < 8) err.address = 'সম্পূর্ণ ঠিকানা লিখুন (এলাকা, থানা, জেলা)।';
         if (d.payment_method !== 'cod' && !d.transaction_id) err.transaction_id = 'ট্রানজেকশন আইডি দিন।';
         return err;

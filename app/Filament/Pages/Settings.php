@@ -51,7 +51,7 @@ class Settings extends Page implements HasForms
                 Forms\Components\Tabs\Tab::make('Contact')->schema([
                     Forms\Components\TextInput::make('phone')->label('Hotline')->tel()->required(),
                     Forms\Components\TextInput::make('phone_2')->label('Second phone')->tel(),
-                    Forms\Components\TextInput::make('whatsapp')->label('WhatsApp number')->helperText('With country code, e.g. 8801XXXXXXXXX'),
+                    Forms\Components\TextInput::make('whatsapp')->label('WhatsApp number')->helperText('With country code, e.g. 8801632932249'),
                     Forms\Components\TextInput::make('email')->email(),
                     Forms\Components\TextInput::make('address'),
                     Forms\Components\TextInput::make('hours')->label('Opening hours'),

@@ -160,7 +160,7 @@ class OrderService
         }
     }
 
-    /** Normalise Bangladeshi mobile numbers to 01XXXXXXXXX. */
+    /** Normalise Bangladeshi mobile numbers to 11 digits, e.g. 01632932249. */
     public static function normalisePhone(string $phone): string
     {
         $bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];

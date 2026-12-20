@@ -119,7 +119,7 @@ function validateCustomer(b, settings) {
   };
   var e = {};
   if (c.customer_name.length < 2) e.customer_name = 'আপনার নাম লিখুন।';
-  if (!/^01[3-9]\d{8}$/.test(c.phone)) e.phone = 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন 01XXXXXXXXX)।';
+  if (!/^01[3-9]\d{8}$/.test(c.phone)) e.phone = 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন 01632932249)।';
   if (c.address.length < 8) e.address = 'সম্পূর্ণ ঠিকানা লিখুন (এলাকা, থানা, জেলা)।';
   if (!ZONES[c.shipping_zone]) e.shipping_zone = 'ডেলিভারি এলাকা বেছে নিন।';
   if (methods.indexOf(c.payment_method) < 0) e.payment_method = 'এই পেমেন্ট পদ্ধতি এখন চালু নেই।';
