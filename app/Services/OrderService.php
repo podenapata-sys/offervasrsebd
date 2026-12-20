@@ -28,6 +28,7 @@ class OrderService
             'unit_price' => $unit,
             'old_price' => $offer ? $offer->old_price : $product->old_price,
             'line_total' => $unit * $qty,
+            'pieces' => ($offer ? max(1, (int) $offer->quantity) : 1) * $qty,
             'free_delivery' => (bool) ($offer ? $offer->free_delivery : $product->free_delivery),
         ];
     }
@@ -39,7 +40,9 @@ class OrderService
         }
         $subtotal = $lines->sum('line_total');
         $freeMin = (int) Setting::get('free_shipping_min', 0);
-        if ($lines->contains('free_delivery', true) || ($freeMin > 0 && $subtotal >= $freeMin)) {
+        $freeQty = (int) Setting::get('free_shipping_min_qty', 0);
+        if ($lines->contains('free_delivery', true) || ($freeMin > 0 && $subtotal >= $freeMin)
+            || ($freeQty > 0 && $lines->sum('pieces') >= $freeQty)) {
             return 0;
         }
 

@@ -92,6 +92,9 @@
                 <table class="ov-info-table w-100 mt-3 small">
                     <tr><td><i class="bi bi-geo-alt text-primary"></i> ঢাকার ভিতরে ডেলিভারি</td><td class="text-end fw-semibold font-en">৳{{ $settings['shipping_inside_dhaka'] }}</td></tr>
                     <tr><td><i class="bi bi-geo text-primary"></i> ঢাকার বাইরে ডেলিভারি</td><td class="text-end fw-semibold font-en">৳{{ $settings['shipping_outside_dhaka'] }}</td></tr>
+                    @if ((int) ($settings['free_shipping_min_qty'] ?? 0) > 1)
+                        <tr><td><i class="bi bi-gift text-primary"></i> ফ্রি ডেলিভারি</td><td class="text-end fw-semibold">{{ $settings['free_shipping_min_qty'] }}টা বা বেশি পণ্য অর্ডারে</td></tr>
+                    @endif
                     @if ((int) $settings['free_shipping_min'] > 0)
                         <tr><td><i class="bi bi-gift text-primary"></i> ফ্রি ডেলিভারি</td><td class="text-end fw-semibold font-en">৳{{ $settings['free_shipping_min'] }}+ অর্ডারে</td></tr>
                     @endif

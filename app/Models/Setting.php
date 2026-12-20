@@ -27,6 +27,7 @@ class Setting extends Model
         'shipping_inside_dhaka' => '70',
         'shipping_outside_dhaka' => '130',
         'free_shipping_min' => '1000',
+        'free_shipping_min_qty' => '2',
         'bkash_number' => '01632932249',
         'nagad_number' => '',
         'enable_bkash' => '1',

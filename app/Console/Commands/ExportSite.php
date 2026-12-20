@@ -158,6 +158,7 @@ class ExportSite extends Command
                 'shipping_inside_dhaka' => (int) $s['shipping_inside_dhaka'],
                 'shipping_outside_dhaka' => (int) $s['shipping_outside_dhaka'],
                 'free_shipping_min' => (int) $s['free_shipping_min'],
+                'free_shipping_min_qty' => (int) ($s['free_shipping_min_qty'] ?? 0),
                 'enable_bkash' => (bool) $s['enable_bkash'],
                 'enable_nagad' => (bool) $s['enable_nagad'],
                 'bkash_number' => $s['bkash_number'],

@@ -47,7 +47,7 @@ class OrderFlowTest extends TestCase
     public function test_cart_checkout_charges_zone_delivery(): void
     {
         $p = $this->product();
-        Setting::setMany(['free_shipping_min' => '5000']);
+        Setting::setMany(['free_shipping_min' => '5000', 'free_shipping_min_qty' => '0']);
         $this->post("/cart/add/{$p->slug}", ['qty' => 2])->assertRedirect();
         $this->post('/checkout', $this->customer(['shipping_zone' => 'outside_dhaka']))->assertRedirect();
 
@@ -57,6 +57,21 @@ class OrderFlowTest extends TestCase
         $this->assertSame(1130, $order->total);
         $this->assertSame('store', $order->source);
         $this->assertSame(2, $order->items->first()->quantity);
+    }
+
+    public function test_one_item_pays_delivery_two_items_free(): void
+    {
+        Setting::setMany(['free_shipping_min' => '0', 'free_shipping_min_qty' => '2']);
+        $p = $this->product();
+        $this->post("/cart/add/{$p->slug}", ['qty' => 1]);
+        $this->post('/checkout', $this->customer(['shipping_zone' => 'outside_dhaka']));
+        $this->assertSame(130, Order::sole()->shipping_charge);
+
+        Order::query()->delete();
+        $this->flushSession();
+        $this->post("/cart/add/{$p->slug}", ['qty' => 2]);
+        $this->post('/checkout', $this->customer(['shipping_zone' => 'outside_dhaka', 'phone' => '01811111111']));
+        $this->assertSame(0, Order::sole()->shipping_charge);
     }
 
     public function test_free_delivery_over_threshold(): void

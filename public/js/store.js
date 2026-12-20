@@ -58,6 +58,7 @@
             key: item.key, product: p, offer: o, qty: item.qty,
             name: o ? p.name + ' (' + o.label + ')' : p.name,
             unit, old: o ? o.old_price : p.old_price, total: unit * item.qty,
+            pieces: (o ? Math.max(1, o.quantity || 1) : 1) * item.qty,
             free: !!((o && o.free_delivery) || p.free_delivery),
         };
     }
@@ -65,7 +66,9 @@
         if (!lines.length) return 0;
         const sub = lines.reduce((a, l) => a + l.total, 0);
         const min = c.settings.free_shipping_min;
-        if (lines.some(l => l.free) || (min > 0 && sub >= min)) return 0;
+        const minQty = c.settings.free_shipping_min_qty || 0;
+        const pieces = lines.reduce((a, l) => a + l.pieces, 0);
+        if (lines.some(l => l.free) || (min > 0 && sub >= min) || (minQty > 0 && pieces >= minQty)) return 0;
         return zone === 'outside_dhaka' ? c.settings.shipping_outside_dhaka : c.settings.shipping_inside_dhaka;
     }
     async function cartLines() {

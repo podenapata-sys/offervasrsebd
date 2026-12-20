@@ -65,6 +65,8 @@ class Settings extends Page implements HasForms
                     Forms\Components\TextInput::make('shipping_outside_dhaka')->label('Delivery outside Dhaka (৳)')->numeric()->required(),
                     Forms\Components\TextInput::make('free_shipping_min')->label('Free delivery on orders over (৳)')->numeric()
                         ->helperText('0 to turn off.'),
+                    Forms\Components\TextInput::make('free_shipping_min_qty')->label('Free delivery from this many items')->numeric()
+                        ->helperText('Counts pieces in the order (a 2-piece bundle counts as 2). 0 to turn off.'),
                     Forms\Components\Placeholder::make('cod')->label('Cash on delivery')->content('Always on.'),
                     Forms\Components\Toggle::make('enable_bkash')->label('Accept bKash advance'),
                     Forms\Components\TextInput::make('bkash_number')->label('bKash number (Personal / Merchant)'),

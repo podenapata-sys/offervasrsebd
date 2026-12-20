@@ -150,6 +150,7 @@ function priceItems(catalog, items) {
       qty: qty,
       unit: unit,
       total: unit * qty,
+      pieces: (offer ? Math.max(1, Number(offer.quantity) || 1) : 1) * qty,
       free: !!((offer && offer.free_delivery) || p.free_delivery),
     });
   }
@@ -159,7 +160,9 @@ function priceItems(catalog, items) {
 function totalsFor(settings, lines, zone) {
   var subtotal = lines.reduce(function (a, l) { return a + l.total; }, 0);
   var min = Number(settings.free_shipping_min) || 0;
-  var free = lines.some(function (l) { return l.free; }) || (min > 0 && subtotal >= min);
+  var minQty = Number(settings.free_shipping_min_qty) || 0;
+  var pieces = lines.reduce(function (a, l) { return a + l.pieces; }, 0);
+  var free = lines.some(function (l) { return l.free; }) || (min > 0 && subtotal >= min) || (minQty > 0 && pieces >= minQty);
   var shipping = free ? 0 : Number(zone === 'outside_dhaka' ? settings.shipping_outside_dhaka : settings.shipping_inside_dhaka) || 0;
   return { subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
 }

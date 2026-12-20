@@ -19,6 +19,7 @@
         ['q' => 'পছন্দ না হলে কী করব?', 'a' => '৭ দিনের মধ্যে সহজ রিটার্ন/এক্সচেঞ্জ সুবিধা আছে।'],
     ];
     $freeMin = (int) $settings['free_shipping_min'];
+    $freeQty = (int) ($settings['free_shipping_min_qty'] ?? 0);
 @endphp
 <!doctype html>
 <html lang="bn">
@@ -173,7 +174,7 @@
                         @foreach ($offers as $o)
                             <label class="lp-offer {{ $o->free_delivery ? 'is-free' : '' }}">
                                 @if ($o->free_delivery)<span class="lp-free-tag"><i class="bi bi-truck"></i> ফ্রি ডেলিভারি</span>@endif
-                                <input type="radio" name="offer_id" value="{{ $o->id }}" data-price="{{ $o->price }}" data-free="{{ $o->free_delivery ? 1 : 0 }}" data-label="{{ $o->label }}" @checked($o === $selected || ($o->id && $selected && $o->id === $selected->id))>
+                                <input type="radio" name="offer_id" value="{{ $o->id }}" data-price="{{ $o->price }}" data-pieces="{{ max(1, (int) $o->quantity) }}" data-free="{{ $o->free_delivery ? 1 : 0 }}" data-label="{{ $o->label }}" @checked($o === $selected || ($o->id && $selected && $o->id === $selected->id))>
                                 <img src="{{ $product->image_url }}" alt="" width="56" height="56">
                                 <div class="flex-grow-1 min-w-0">
                                     <div class="lbl">{{ $product->lp_headline ?: $product->name }}@if ($offers->count() > 1 || $o->id) <span class="text-muted">({{ $o->label }})</span>@endif</div>
@@ -253,7 +254,7 @@
 ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @json($product->name), content_type: 'product', value: {{ $cheapest->price }}, currency: 'BDT' });
 (function () {
     const form = document.getElementById('lp-form'), qty = document.getElementById('lp-qty');
-    const freeMin = {{ $freeMin }}, productFree = {{ $product->free_delivery ? 'true' : 'false' }};
+    const freeMin = {{ $freeMin }}, freeQty = {{ $freeQty }}, productFree = {{ $product->free_delivery ? 'true' : 'false' }};
     const fmt = n => '৳' + n.toLocaleString('en');
     let tracked = false;
     function recalc() {
@@ -261,7 +262,7 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
         const z = form.querySelector('input[name=shipping_zone]:checked');
         const q = Math.max(1, Math.min(20, +qty.value || 1)); qty.value = q;
         const sub = (+o.dataset.price) * q;
-        const free = o.dataset.free === '1' || productFree || (freeMin > 0 && sub >= freeMin);
+        const free = o.dataset.free === '1' || productFree || (freeMin > 0 && sub >= freeMin) || (freeQty > 0 && (+o.dataset.pieces || 1) * q >= freeQty);
         const ship = free ? 0 : (z ? +z.dataset.shipping : 0);
         document.getElementById('lp-sub').textContent = fmt(sub);
         document.getElementById('lp-ship').textContent = ship ? fmt(ship) : 'ফ্রি';
