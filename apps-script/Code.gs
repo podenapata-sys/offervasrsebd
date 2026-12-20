@@ -12,7 +12,7 @@
  */
 
 // ===== Edit these two lines =====
-var SITE_URL = 'https://podenapata-sys.github.io/offer-varsebd'; // your website, no slash at the end
+var SITE_URL = 'https://podenapata-sys.github.io/offervasrsebd'; // your website, no slash at the end
 var ALERT_EMAIL = '';                                             // empty = the Google account that owns this script
 // Telegram alerts (optional): Project Settings → Script Properties → add
 // TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. Never paste the token in this file.

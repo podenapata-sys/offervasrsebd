@@ -6,7 +6,7 @@ Orders from the website land in a Google Sheet. The Sheet is your order admin. Y
 
 1. Go to **sheets.google.com** and create a blank sheet named **Offer Verse BD Orders**.
 2. In the sheet: **Extensions → Apps Script**. Delete everything in `Code.gs`, paste in the whole of [`Code.gs`](Code.gs) from this folder, then click **Save** (💾).
-   - `SITE_URL` at the top must be your website address (already set to `https://podenapata-sys.github.io/offer-varsebd`).
+   - `SITE_URL` at the top must be your website address (already set to `https://podenapata-sys.github.io/offervasrsebd`).
 3. At the top, pick the function **setup**, then click **Run**. Google asks for permission: **Review permissions → your account → Advanced → Go to … (unsafe) → Allow**. It's your own script, so this is normal. An **Orders** sheet with coloured headers appears.
 4. **Deploy → New deployment → ⚙ → Web app**
    - Execute as: **Me**

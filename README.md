@@ -33,7 +33,7 @@ The live website is the static copy in `docs/`, served free by GitHub Pages. Ord
 | Product editor | this Laravel admin, run on your own PC | free |
 
 **Turn it on (once):**
-1. GitHub repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch **main**, folder **/docs** → Save. After a minute or two the site is at `https://podenapata-sys.github.io/offer-varsebd/`.
+1. GitHub repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch **main**, folder **/docs** → Save. After a minute or two the site is at `https://podenapata-sys.github.io/offervasrsebd/`.
 2. Set up the order Sheet: follow [`apps-script/README.md`](apps-script/README.md), then paste the Web app URL into `docs/js/config.js`.
 
 **Changing products, prices or settings:**
