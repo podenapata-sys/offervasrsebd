@@ -54,7 +54,7 @@
             <div class="lp-cover-photo">
                 <picture>
                     @if ($product->lp_cover_mobile)<source media="(max-width: 767.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}">@endif
-                    <img src="{{ \App\Models\Product::url($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="900">
+                    <img src="{{ \App\Models\Product::url($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="780">
                 </picture>
                 @if ($product->lp_cover_text)
                     <div class="lp-cover-text">
