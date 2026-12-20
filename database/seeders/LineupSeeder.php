@@ -73,6 +73,7 @@ class LineupSeeder extends Seeder
                 'price' => 390,
                 'old_price' => 690,
                 'image' => $this->image('hood-both-v2.webp', 'products/hood-both-v2.webp'),
+                'lp_spec_image' => $this->image('hood-specs.webp', 'specs/hood-specs.webp'),
                 'gallery' => [
                     $this->image('hood-black-v2.webp', 'products/hood-black-v2.webp'),
                     $this->image('hood-silver-v2.webp', 'products/hood-silver-v2.webp'),
