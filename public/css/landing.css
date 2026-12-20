@@ -260,3 +260,8 @@
 .lp-cover-text .lp-cta { margin-top: 1.1rem; font-size: 1.15rem; padding: .85rem 1rem .85rem 1.6rem; }
 @media (min-width: 768px) and (max-width: 991.98px) { .lp-cover-text .tag { font-size: .8rem; white-space: nowrap; } .lp-cover-text .sub { font-size: .95rem; } .lp-cover-text .sub b { font-size: 1.3rem; }  .lp-cover-text { width: 29%; } .lp-cover-text .h { font-size: 1.6rem; } }
 .lp-specs-img.is-photo img { aspect-ratio: 4 / 5; object-position: 50% 78%; }
+/* photo viewer: tall 9:16 box so phone photos fill it */
+.lp-photos { max-width: 440px; }
+.lp-photos .main { aspect-ratio: 9 / 16; }
+.lp-photos .main img.fill { object-fit: cover; }
+@media (max-width: 575.98px) { .lp-photos { max-width: 340px; } }

@@ -432,6 +432,13 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
         thumbs.forEach((t, k) => t.classList.toggle('active', k === shown));
         const n = document.getElementById('lp-photo-n'); if (n) n.textContent = shown + 1;
     }
+    // tall photos fill the 9:16 box; photos of another shape are shown whole on a blurred fill
+    function fitPhoto() {
+        if (!mainImg || !mainImg.naturalWidth) return;
+        const r = mainImg.naturalWidth / mainImg.naturalHeight, box = mainBox.clientWidth / mainBox.clientHeight;
+        mainImg.classList.toggle('fill', Math.abs(r - box) / box < .15);
+    }
+    if (mainImg) { mainImg.addEventListener('load', fitPhoto); fitPhoto(); }
     thumbs.forEach((t, k) => t.addEventListener('click', () => showPhoto(k)));
     mainBox.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showPhoto(shown + (+b.dataset.go))));
     let touchX = null;
