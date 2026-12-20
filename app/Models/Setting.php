@@ -35,6 +35,9 @@ class Setting extends Model
         'gtm_id' => '',
         'footer_about' => 'বাংলাদেশের সেরা অনলাইন শপিং অভিজ্ঞতা নিশ্চিত করতে আমরা বদ্ধপরিকর। সাশ্রয়ী মূল্যে মানসম্মত পণ্য এবং দ্রুত ডেলিভারি।',
         'order_notify_email' => '',
+        // Free hosting: GitHub Pages site + Google Apps Script order endpoint
+        'site_url' => 'https://podenapata-sys.github.io/offer-varsebd',
+        'order_api_url' => '',
     ];
 
     public static function all_values(): array

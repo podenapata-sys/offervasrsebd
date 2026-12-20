@@ -71,6 +71,15 @@ class Settings extends Page implements HasForms
                     Forms\Components\Toggle::make('enable_nagad')->label('Accept Nagad advance'),
                     Forms\Components\TextInput::make('nagad_number')->label('Nagad number'),
                 ])->columns(2),
+                Forms\Components\Tabs\Tab::make('Website (GitHub Pages)')->schema([
+                    Forms\Components\TextInput::make('site_url')->label('Website address')->url()->required()
+                        ->helperText('Where the exported site is published, without a slash at the end. E.g. https://yourname.github.io/offer-varsebd or https://offerversebd.com'),
+                    Forms\Components\TextInput::make('order_api_url')->label('Order Apps Script URL')->url()
+                        ->placeholder('https://script.google.com/macros/s/…/exec')
+                        ->helperText('The Web app URL from your Google Apps Script deployment. Orders from the website go there and into your Google Sheet.'),
+                    Forms\Components\Placeholder::make('export_help')->label('Publish changes')
+                        ->content('After editing products or settings, run: php artisan site:export — then commit and push the docs folder.'),
+                ])->columns(1),
                 Forms\Components\Tabs\Tab::make('Tracking & alerts')->schema([
                     Forms\Components\TextInput::make('facebook_pixel_id')->label('Facebook Pixel ID')
                         ->helperText('Fires PageView, ViewContent, AddToCart, InitiateCheckout and Purchase.'),

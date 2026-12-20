@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://podenapata-sys.github.io/offer-varsebd/sitemap.xml

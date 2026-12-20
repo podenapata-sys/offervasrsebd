@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(30)->by($r->ip()),
         ]);
 
-        View::composer(['layouts.*', 'store.*', 'landing.*', 'admin.*'], function ($view) {
+        View::composer(['layouts.*', 'store.*', 'landing.*', 'admin.*', 'static.*'], function ($view) {
             static $shared;
             $shared ??= [
                 'settings' => Setting::all_values(),

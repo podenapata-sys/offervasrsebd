@@ -26,7 +26,7 @@
             </form>
             <div class="ov-head-actions">
                 <a class="ov-hotline" href="tel:{{ $settings['phone'] }}"><i class="bi bi-headset"></i><span>হটলাইন<b>{{ $settings['phone'] }}</b></span></a>
-                <a class="ov-cart-btn" href="{{ route('cart.index') }}" aria-label="Cart"><i class="bi bi-bag"></i><span class="count" data-cart-count>{{ $cartCount }}</span></a>
+                <a class="ov-cart-btn" href="{{ route('cart.index') }}" aria-label="Cart"><i class="bi bi-bag"></i><span class="count" data-cart-count>{{ static_site() ? 0 : $cartCount }}</span></a>
             </div>
         </div>
     </div>

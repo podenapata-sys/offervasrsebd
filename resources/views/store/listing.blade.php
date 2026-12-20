@@ -13,7 +13,7 @@
         <form method="get" class="d-flex gap-2 align-items-center">
             @isset($q)<input type="hidden" name="q" value="{{ $q }}">@endisset
             <label for="sort" class="small text-muted text-nowrap">সাজান:</label>
-            <select id="sort" name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+            <select id="sort" name="sort" class="form-select form-select-sm" @unless (static_site()) onchange="this.form.submit()" @endunless>
                 @foreach (['default' => 'জনপ্রিয়', 'newest' => 'নতুন', 'price_asc' => 'দাম: কম → বেশি', 'price_desc' => 'দাম: বেশি → কম'] as $k => $v)
                     <option value="{{ $k }}" @selected(request('sort', 'default') === $k)>{{ $v }}</option>
                 @endforeach
@@ -33,7 +33,7 @@
                 @include('partials.product-card')
             @endforeach
         </div>
-        <div class="mt-4 d-flex justify-content-center">{{ $products->links() }}</div>
+        @unless (static_site())<div class="mt-4 d-flex justify-content-center">{{ $products->links() }}</div>@endunless
     @endif
 </div>
 @endsection

@@ -22,7 +22,7 @@ class StoreController extends Controller
             default => $query->orderByDesc('sort_order')->latest('id'),
         };
 
-        return $query->paginate(24)->withQueryString();
+        return $query->paginate(static_site() ? 5000 : 24)->withQueryString();
     }
 
     public function home()

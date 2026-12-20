@@ -49,7 +49,7 @@
                     @if ($product->sku)<span class="text-muted font-en">SKU: {{ $product->sku }}</span>@endif
                 </div>
 
-                <form method="post" action="{{ route('cart.add', $product) }}" id="ov-buy-form">
+                <form method="post" action="{{ route('cart.add', $product) }}" id="ov-buy-form" data-ov-add="{{ $product->id }}">
                     @csrf
                     @if ($offers->isNotEmpty())
                         <div class="d-grid gap-2 mb-3">

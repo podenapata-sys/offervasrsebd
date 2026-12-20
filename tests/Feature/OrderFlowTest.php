@@ -141,6 +141,7 @@ class OrderFlowTest extends TestCase
     public function test_bkash_needs_transaction_id_only_when_enabled(): void
     {
         $p = $this->product();
+        Setting::setMany(['enable_bkash' => '0']);
         $this->post("/lp/{$p->slug}/order", $this->customer(['qty' => 1, 'payment_method' => 'bkash']))
             ->assertSessionHasErrors('payment_method');
 

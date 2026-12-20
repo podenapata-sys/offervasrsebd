@@ -71,7 +71,11 @@
                 @include('partials.product-card')
             @endforeach
         </div>
-        <div class="mt-4 d-flex justify-content-center">{{ $products->fragment('all')->links() }}</div>
+        @if (static_site())
+            <div class="mt-4 text-center"><a href="{{ route('products') }}" class="btn btn-ov-outline">সকল পণ্য দেখুন <i class="bi bi-arrow-right"></i></a></div>
+        @else
+            <div class="mt-4 d-flex justify-content-center">{{ $products->fragment('all')->links() }}</div>
+        @endif
     </section>
 </div>
 @endsection

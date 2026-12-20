@@ -1,5 +1,13 @@
 <?php
 
+if (! function_exists('static_site')) {
+    /** True while `php artisan site:export` renders pages for GitHub Pages. */
+    function static_site(): bool
+    {
+        return (bool) config('app.static_export', false);
+    }
+}
+
 if (! function_exists('clean_html')) {
     /**
      * Light sanitiser for admin-written HTML (product descriptions, pages):

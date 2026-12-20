@@ -164,7 +164,7 @@
             </div>
         </div>
 
-        <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" class="lp-order">
+        <form method="post" action="{{ route('landing.order', $product) }}" id="lp-form" class="lp-order" data-ov-order="{{ $product->id }}">
             @csrf
             <div class="row g-4">
                 <div class="col-lg-7">
@@ -265,11 +265,13 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
     form.addEventListener('change', recalc);
     form.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { qty.value = +qty.value + (+b.dataset.step); recalc(); }));
     form.addEventListener('focusin', () => { if (!tracked) { tracked = true; ovTrack('InitiateCheckout', { value: recalc(), currency: 'BDT', content_ids: ['{{ $product->id }}'] }); } });
+    @unless (static_site())
     form.addEventListener('submit', e => {
         const b = document.getElementById('lp-submit');
         if (b.disabled) { e.preventDefault(); return; }
         b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> অপেক্ষা করুন...';
     });
+    @endunless
     form.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => document.getElementById('ov-trx')?.classList.toggle('d-none', r.value === 'cod')));
     recalc();
     @if ($errors->any())

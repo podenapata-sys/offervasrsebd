@@ -15,3 +15,9 @@
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
 <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 @include('partials.tracking-head')
+@if (static_site())
+@php($ovConfig = ['base' => rtrim(url('/'), '/'), 'phone' => $settings['phone']])
+<script>window.OV = {!! json_encode($ovConfig, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!};</script>
+<script src="{{ asset('js/config.js') }}?v={{ time() }}"></script>
+<script src="{{ asset('js/store.js') }}?v={{ filemtime(public_path('js/store.js')) }}" defer></script>
+@endif

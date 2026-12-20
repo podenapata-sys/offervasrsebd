@@ -22,6 +22,29 @@ A Bangla e-commerce store with an admin panel, built for Facebook-ad traffic and
 - Products with bundle offers, landing page content and SEO; categories, banners, pages, admin users.
 - Settings: store name, phone, WhatsApp, delivery charges, free-delivery minimum, bKash/Nagad numbers, Pixel ID, GTM ID, new-order email alert.
 
+## Free hosting: GitHub Pages + Google Sheet (current setup)
+
+The live website is the static copy in `docs/`, served free by GitHub Pages. Orders go to a Google Apps Script, which saves them in a Google Sheet (your order admin) and emails you.
+
+| Part | Where | Cost |
+|---|---|---|
+| Website | GitHub Pages, from `docs/` on `main` | free |
+| Orders, alerts, tracking | Google Apps Script + Google Sheet (`apps-script/`) | free |
+| Product editor | this Laravel admin, run on your own PC | free |
+
+**Turn it on (once):**
+1. GitHub repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch **main**, folder **/docs** → Save. After a minute or two the site is at `https://podenapata-sys.github.io/offer-varsebd/`.
+2. Set up the order Sheet: follow [`apps-script/README.md`](apps-script/README.md), then paste the Web app URL into `docs/js/config.js`.
+
+**Changing products, prices or settings:**
+1. Run the admin locally (see below), log in at `http://127.0.0.1:8000/admin`, and make your changes.
+2. Run `php artisan site:export` to rebuild `docs/`.
+3. Commit and push `docs/` (`git add docs && git commit -m "Update products" && git push`). The site updates within about a minute, and order prices within 5 minutes.
+
+Small text fixes can also be made straight in `docs/` on GitHub, but the next export overwrites them, so make lasting changes in the admin.
+
+**Own domain later:** buy the domain, set **Admin → Settings → Website address** to `https://yourdomain.com`, export again (this writes `docs/CNAME`), then point the domain's DNS to GitHub Pages (GitHub → Settings → Pages → Custom domain). Change `SITE_URL` in the Apps Script to match.
+
 ## Run it locally
 
 Needs PHP 8.2+ (with the `sqlite3`, `mbstring` and `intl` extensions) and Composer.
@@ -43,7 +66,7 @@ Seeding imports the 220 products, 41 categories, product images and banners from
 
 Tests: `php artisan test`
 
-## Deploy to cPanel (shared hosting)
+## Alternative: deploy to cPanel (paid hosting)
 
 1. **Database:** cPanel → MySQL Databases → create a database and user, give the user all privileges.
 2. **Upload:** zip the project (without `vendor/`, `.env`, `database/database.sqlite`) and extract it to e.g. `~/offerversebd`. Run `composer install --no-dev --optimize-autoloader` there (cPanel Terminal), or upload `vendor/` from your machine.

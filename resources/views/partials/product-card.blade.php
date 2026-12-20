@@ -1,5 +1,5 @@
 @php($free = $product->free_delivery)
-<div class="ov-card">
+<div class="ov-card" data-price="{{ $product->price }}" data-id="{{ $product->id }}">
     <div class="badges">
         @if ($product->discount)
             <span class="ov-badge-off">৳{{ number_format($product->discount) }} ছাড়</span>
@@ -20,7 +20,7 @@
             @if ($product->discount)<span class="was">৳{{ number_format($product->old_price) }}</span>@endif
         </div>
         <div class="actions">
-            <form method="post" action="{{ route('cart.add', $product) }}" onsubmit="ovTrack('AddToCart', {content_ids: ['{{ $product->id }}'], content_type: 'product', value: {{ $product->price }}, currency: 'BDT'})">
+            <form method="post" action="{{ route('cart.add', $product) }}" data-ov-add="{{ $product->id }}" onsubmit="ovTrack('AddToCart', {content_ids: ['{{ $product->id }}'], content_type: 'product', value: {{ $product->price }}, currency: 'BDT'})">
                 @csrf
                 <input type="hidden" name="buy_now" value="1">
                 <button class="btn btn-ov w-100"><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button>
