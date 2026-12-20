@@ -20,12 +20,12 @@
   --bs-primary-rgb: 28, 128, 189;
   --bs-link-color: var(--ov-blue);
   --bs-link-hover-color: var(--ov-navy);
-  --bs-body-font-family: 'Hind Siliguri', 'Poppins', system-ui, sans-serif;
+  --bs-body-font-family: 'Baloo Da 2', 'Poppins', system-ui, sans-serif;
   --bs-body-color: var(--ov-text);
 }
 
 body { background: var(--ov-bg); font-family: var(--bs-body-font-family); font-size: 16px; -webkit-font-smoothing: antialiased; }
-.font-en, .price, .btn, h1, h2, h3 { font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
+.font-en, .price, .btn, h1, h2, h3 { font-family: 'Poppins', 'Baloo Da 2', sans-serif; }
 a { text-decoration: none; }
 img { max-width: 100%; }
 .container-xl { max-width: 1240px; }

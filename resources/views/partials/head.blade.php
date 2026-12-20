@@ -11,7 +11,7 @@
 <meta property="og:image" content="{{ $ogImage ?? asset('images/logo2-512.png') }}">
 <link rel="icon" type="image/png" href="{{ asset('images/favicon2.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon2.png') }}">
-<link rel="preload" href="{{ asset('vendor/fonts/hind-siliguri-bengali-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('vendor/fonts/baloo-da-2-bengali-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('vendor/fonts/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">

@@ -36,7 +36,7 @@
 /* hero */
 .lp-hero { padding: 2rem 0 3rem; }
 .lp-pill { display: inline-flex; gap: .4rem; align-items: center; background: linear-gradient(90deg, #dff6ff, #ffffff); border: 1px solid #b8e9fb; color: var(--lp-blue); border-radius: 999px; padding: .35rem .9rem; font-size: .86rem; font-weight: 700; box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(20, 116, 196, .1); }
-.lp-title { font-family: Poppins, 'Hind Siliguri', sans-serif; font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; line-height: 1.12; margin: 1rem 0 .75rem; letter-spacing: -.5px;
+.lp-title { font-family: Poppins, 'Baloo Da 2', sans-serif; font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; line-height: 1.12; margin: 1rem 0 .75rem; letter-spacing: -.5px;
     background: linear-gradient(135deg, #062a47 0%, #0c58a8 55%, #1c95e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lp-lead { font-size: 1.05rem; color: var(--lp-muted); line-height: 1.8; }
 .lp-bullets { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .35rem; color: var(--lp-muted); }
@@ -44,7 +44,7 @@
 .lp-price { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: 1rem; }
 .lp-price .now { font-size: 2.5rem; font-weight: 800; line-height: 1; background: var(--lp-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lp-price .was { font-size: 1.15rem; color: #8aa3b6; text-decoration: line-through; }
-.lp-price .off { background: linear-gradient(180deg, #e3f8ff, #c8f0ff); color: var(--lp-blue); font-size: .85rem; font-weight: 700; padding: .25rem .7rem; border-radius: 999px; font-family: 'Hind Siliguri', sans-serif; box-shadow: inset 0 1px 0 #fff; }
+.lp-price .off { background: linear-gradient(180deg, #e3f8ff, #c8f0ff); color: var(--lp-blue); font-size: .85rem; font-weight: 700; padding: .25rem .7rem; border-radius: 999px; font-family: 'Baloo Da 2', sans-serif; box-shadow: inset 0 1px 0 #fff; }
 
 /* glossy CTA with a white price chip */
 .lp-cta { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; border: 0; color: #fff; font-weight: 700; font-size: 1.05rem; border-radius: 999px; padding: .5rem .5rem .5rem 1.4rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 0 rgba(6, 42, 71, .25), 0 12px 26px rgba(20, 116, 196, .38); min-width: 270px; animation: lp-pulse 2.4s infinite; text-align: left; text-shadow: 0 1px 1px rgba(6, 42, 71, .3); }
@@ -164,7 +164,7 @@
 @media (min-width: 992px) { .lp-pick { margin-top: .25rem; } }
 .lp-pcs { width: 56px; height: 56px; flex: none; border-radius: 14px; display: grid; place-content: center; text-align: center; color: #fff; font-weight: 800; font-size: 1.35rem; line-height: 1;
     background-image: var(--lp-gloss), var(--lp-grad); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 14px rgba(20, 116, 196, .28); }
-.lp-pcs small { display: block; font-size: .62rem; font-weight: 600; font-family: 'Hind Siliguri', sans-serif; margin-top: .15rem; }
+.lp-pcs small { display: block; font-size: .62rem; font-weight: 600; font-family: 'Baloo Da 2', sans-serif; margin-top: .15rem; }
 .lp-each { color: var(--lp-muted); font-weight: 500; font-size: .8rem; }
 
 /* colour picker */
@@ -182,7 +182,7 @@
 .lp-color .lp-qty button[data-c="1"] { color: #fff; background-image: var(--lp-gloss), var(--lp-grad); border-radius: 50%; width: 30px; height: 30px; margin: 3px; display: grid; place-items: center; font-size: .9rem; }
 
 /* hero: photo left, picker right */
-.lp-pick-title { font-family: Poppins, 'Hind Siliguri', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.2; margin: 0 0 .5rem;
+.lp-pick-title { font-family: Poppins, 'Baloo Da 2', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.2; margin: 0 0 .5rem;
     background: linear-gradient(135deg, #062a47 0%, #0c58a8 55%, #1c95e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lp-pick .lp-price .now { font-size: 2rem; }
 @media (min-width: 992px) { .lp-hero .lp-hero-img { position: sticky; top: 90px; } }
@@ -200,7 +200,7 @@
     box-shadow: 0 20px 44px rgba(12, 88, 168, .25); }
 .lp-cover-art .txt { position: relative; z-index: 1; max-width: 760px; }
 .lp-cover-art .tag { display: inline-flex; gap: .35rem; align-items: center; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); padding: .3rem .85rem; border-radius: 999px; font-weight: 700; font-size: .88rem; backdrop-filter: blur(4px); }
-.lp-cover-art .h { font-family: Poppins, 'Hind Siliguri', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 4.2vw, 3rem); line-height: 1.1; margin: .7rem 0; text-shadow: 0 3px 14px rgba(6, 42, 71, .35); }
+.lp-cover-art .h { font-family: Poppins, 'Baloo Da 2', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 4.2vw, 3rem); line-height: 1.1; margin: .7rem 0; text-shadow: 0 3px 14px rgba(6, 42, 71, .35); }
 .lp-cover-art .sub { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-weight: 600; font-size: 1.02rem; color: #dff6ff; }
 .lp-cover-art .sub b { color: #fff; font-size: 1.25rem; }
 .lp-cover-art .sub i { color: #7fe3ff; }
@@ -242,7 +242,7 @@
 .lp-cover .lp-cover-photo picture img { aspect-ratio: auto; border-radius: 0; box-shadow: none; }
 .lp-cover-text { position: absolute; left: 0; top: 0; bottom: 0; width: 31%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 1.5rem 0 1.5rem 2.2rem; }
 .lp-cover-text .tag { display: inline-flex; gap: .35rem; align-items: center; background: linear-gradient(180deg, #fff, #e6f7fe); border: 1px solid #b8e9fb; color: var(--lp-blue); padding: .3rem .85rem; border-radius: 999px; font-weight: 700; font-size: .88rem; box-shadow: 0 4px 12px rgba(20, 116, 196, .12); }
-.lp-cover-text .h { font-family: Poppins, 'Hind Siliguri', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 2.5vw, 2.15rem); line-height: 1.1; margin: .7rem 0;
+.lp-cover-text .h { font-family: Poppins, 'Baloo Da 2', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 2.5vw, 2.15rem); line-height: 1.1; margin: .7rem 0;
     background: linear-gradient(135deg, #062a47 0%, #0c58a8 55%, #1c95e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lp-cover-text .sub { display: flex; flex-wrap: wrap; flex-direction: column; gap: .15rem; font-weight: 600; color: var(--lp-navy); }
 .lp-cover-text .sub b { font-size: 1.3rem; color: var(--lp-blue); }

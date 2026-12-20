@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="{{ asset('vendor/fonts/fonts.css') }}">
     <style>
         * { box-sizing: border-box; }
-        body { font-family: 'Hind Siliguri', 'Poppins', sans-serif; color: #13283b; margin: 0; background: #eef3f7; font-size: 14px; }
+        body { font-family: 'Baloo Da 2', 'Poppins', sans-serif; color: #13283b; margin: 0; background: #eef3f7; font-size: 14px; }
         .bar { position: sticky; top: 0; background: #08273f; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
         .bar button { background: #28c6ef; color: #08273f; border: 0; padding: 8px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
         .inv { background: #fff; width: 190mm; margin: 16px auto; padding: 14mm; border-radius: 6px; page-break-after: always; }
