@@ -40,6 +40,9 @@ class LineupSeeder extends Seeder
                 'price' => 490, 'old_price' => 790,
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30,
                 'image' => $this->image('catbag-all.webp', 'products/catbag-all.webp'),
+                'lp_cover' => $this->image('catbag-cover.webp', 'covers/catbag-cover.webp'),
+                'lp_cover_mobile' => $this->image('catbag-cover-m.webp', 'covers/catbag-cover-m.webp'),
+                'lp_cover_text' => true,
                 'gallery' => [
                     $this->image('catbag-pink.webp', 'products/catbag-pink.webp'),
                     $this->image('catbag-cyan.webp', 'products/catbag-cyan.webp'),

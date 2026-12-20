@@ -113,6 +113,8 @@ class ProductResource extends Resource
                     Forms\Components\FileUpload::make('lp_cover_mobile')->label('Cover banner for phones (optional)')
                         ->image()->imageEditor()->directory('covers')->maxSize(3072)
                         ->helperText('1080 × 720 px. Phones use the wide cover when this is empty.'),
+                    Forms\Components\Toggle::make('lp_cover_text')->label('Write the product name and offer on the cover')->default(true)
+                        ->helperText('For covers with empty space on the left. Turn off if your cover image already has text.'),
                     Forms\Components\Toggle::make('lp_enabled')->label('Landing page ready')
                         ->helperText('Marks the product as ad-ready in the product list. The page works for every product either way.'),
                     Forms\Components\TextInput::make('lp_headline')->label('Headline')->placeholder('Defaults to the product name'),

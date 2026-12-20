@@ -236,3 +236,18 @@
   .lp-cover-art .sub b { font-size: 1rem; }
   .lp-hero { padding-top: 1rem; }
 }
+
+/* uploaded cover with the product name written on its empty left side */
+.lp-cover-photo { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 44px rgba(12, 88, 168, .18); }
+.lp-cover .lp-cover-photo picture img { aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.lp-cover-text { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2rem 2.5rem; }
+.lp-cover-text .tag { display: inline-flex; gap: .35rem; align-items: center; background: linear-gradient(180deg, #fff, #e6f7fe); border: 1px solid #b8e9fb; color: var(--lp-blue); padding: .3rem .85rem; border-radius: 999px; font-weight: 700; font-size: .88rem; box-shadow: 0 4px 12px rgba(20, 116, 196, .12); }
+.lp-cover-text .h { font-family: Poppins, 'Hind Siliguri', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.1; margin: .7rem 0;
+    background: linear-gradient(135deg, #062a47 0%, #0c58a8 55%, #1c95e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lp-cover-text .sub { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-weight: 600; color: var(--lp-navy); }
+.lp-cover-text .sub b { font-size: 1.3rem; color: var(--lp-blue); }
+.lp-cover-text .sub i { color: var(--lp-blue); }
+.lp-cover-text .lp-cta { min-width: 250px; }
+/* phones and small tablets: the photo alone (the name and price sit right below in the order card) */
+@media (max-width: 767.98px) { .lp-cover-text { display: none; } .lp-cover-photo { border-radius: 16px; } }
+@media (min-width: 768px) and (max-width: 991.98px) { .lp-cover-text { padding: 1.2rem 1.4rem; } .lp-cover-text .sub { font-size: .85rem; flex-direction: column; gap: .2rem; } .lp-cover-text .lp-cta { display: none; } }

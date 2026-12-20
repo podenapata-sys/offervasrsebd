@@ -51,10 +51,24 @@
 <section class="lp-cover">
     <div class="container-lg">
         @if ($product->lp_cover)
-            <picture>
-                @if ($product->lp_cover_mobile)<source media="(max-width: 575.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}">@endif
-                <img src="{{ \App\Models\Product::url($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="600">
-            </picture>
+            <div class="lp-cover-photo">
+                <picture>
+                    @if ($product->lp_cover_mobile)<source media="(max-width: 767.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}">@endif
+                    <img src="{{ \App\Models\Product::url($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="900">
+                </picture>
+                @if ($product->lp_cover_text)
+                    <div class="lp-cover-text">
+                        <span class="tag"><i class="bi bi-fire"></i> আজকের স্পেশাল অফার</span>
+                        <div class="h">{{ $product->lp_headline ?: $product->name }}</div>
+                        <div class="sub">
+                            <span>মাত্র <b class="font-en">৳{{ number_format($cheapest->price) }}</b> থেকে</span>
+                            @if ($freeQty > 1)<span><i class="bi bi-truck"></i> {{ $freeQty === 2 ? '২' : $freeQty }}টা নিলে ফ্রি ডেলিভারি</span>@endif
+                            <span><i class="bi bi-cash-coin"></i> ক্যাশ অন ডেলিভারি</span>
+                        </div>
+                        <a href="#order" class="lp-cta mt-3"><span>এখনই অর্ডার করুন</span><b class="font-en">৳{{ number_format($cheapest->price) }}</b></a>
+                    </div>
+                @endif
+            </div>
         @else
             <div class="lp-cover-art">
                 <div class="txt">

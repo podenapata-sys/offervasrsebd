@@ -25,6 +25,7 @@ class Product extends Model
         'is_hot_deal' => 'boolean',
         'free_delivery' => 'boolean',
         'lp_enabled' => 'boolean',
+        'lp_cover_text' => 'boolean',
     ];
 
     protected static function booted(): void
