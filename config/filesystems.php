@@ -40,7 +40,9 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // On hosting without symlinks, set PUBLIC_STORAGE_IN_PUBLIC=true:
+            // uploads then go straight to public/storage and need no storage:link.
+            'root' => env('PUBLIC_STORAGE_IN_PUBLIC', false) ? public_path('storage') : storage_path('app/public'),
             'url' => env('STORAGE_URL', '/storage'), // relative, so images work whatever APP_URL is
             'visibility' => 'public',
             'throw' => false,

@@ -47,7 +47,7 @@ Tests: `php artisan test`
 
 1. **Database:** cPanel → MySQL Databases → create a database and user, give the user all privileges.
 2. **Upload:** zip the project (without `vendor/`, `.env`, `database/database.sqlite`) and extract it to e.g. `~/offerversebd`. Run `composer install --no-dev --optimize-autoloader` there (cPanel Terminal), or upload `vendor/` from your machine.
-3. **Point the domain** to `~/offerversebd/public` (cPanel → Domains → Document Root). If your host can't change it, ask support — don't move `public/` files out.
+3. **Point the domain** to `~/offerversebd/public` (cPanel → Domains → Document Root). If your host can't change it, put the whole project inside `public_html` instead: the `.htaccess` in the project root sends visitors into `public/` and blocks `.env`, `vendor/` and `storage/`.
 4. **`.env`:**
    ```
    APP_ENV=production
@@ -74,6 +74,17 @@ Tests: `php artisan test`
 If `storage:link` is blocked by the host, create the symlink `public/storage → ../storage/app/public` in File Manager, or ask support.
 
 After changing `.env` or code on the server, run `php artisan optimize` again.
+
+## Deploy without a cPanel Terminal
+
+Use the ready-made upload package (project + `vendor/` + images + `offerversebd-database.sql`):
+
+1. cPanel → **MySQL Databases**: create a database and a user, add the user to the database with ALL PRIVILEGES.
+2. cPanel → **phpMyAdmin** → select the new database → **Import** → choose `offerversebd-database.sql` → Go.
+3. cPanel → **File Manager** → `public_html` → **Upload** the zip → right-click → **Extract**. (Files must sit directly in `public_html`, not in a subfolder.)
+4. Edit `public_html/.env` (enable "Show hidden files" in File Manager settings): fill `APP_URL`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. `PUBLIC_STORAGE_IN_PUBLIC=true` is already set, so no `storage:link` is needed.
+5. cPanel → **Select PHP Version** / MultiPHP Manager: PHP **8.2 or 8.3**, with `pdo_mysql`, `mbstring`, `intl`, `fileinfo` enabled.
+6. Open the site, then `/admin`, log in, and change the admin password (top-right avatar → Users).
 
 ## Security notes
 

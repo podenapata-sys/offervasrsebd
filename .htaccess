@@ -1,0 +1,10 @@
+# Used only when the whole project sits inside public_html (document root
+# can't be pointed at /public). Sends every request into /public and keeps
+# .env, vendor, storage etc. unreachable from the web.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
