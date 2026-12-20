@@ -38,7 +38,7 @@ class Setting extends Model
         'order_notify_email' => '',
         // Free hosting: GitHub Pages site + Google Apps Script order endpoint
         'site_url' => 'https://podenapata-sys.github.io/offervasrsebd',
-        'order_api_url' => '',
+        'order_api_url' => 'https://script.google.com/macros/s/AKfycbz-EoP64ui0cqp7Uwz6fFDW8tPhjaZ4nF0Z4VUcfGtkh5xKr7hlvkCUqkUfdhotjtelZg/exec',
     ];
 
     public static function all_values(): array
