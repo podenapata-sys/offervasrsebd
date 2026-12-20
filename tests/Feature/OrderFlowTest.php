@@ -32,7 +32,7 @@ class OrderFlowTest extends TestCase
     public function test_store_pages_render(): void
     {
         $p = $this->product();
-        foreach (['/', '/products', '/hot-deals', '/search?q=mug', '/product/'.$p->slug, '/lp/'.$p->slug, '/cart', '/track-order', '/sitemap.xml'] as $url) {
+        foreach (['/', '/products', '/hot-deals', '/search?q=mug', '/lp/'.$p->slug, '/cart', '/track-order', '/sitemap.xml'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -187,7 +187,8 @@ class OrderFlowTest extends TestCase
     public function test_old_store_links_redirect(): void
     {
         $p = $this->product();
-        $this->get("/public/product/{$p->slug}/375")->assertRedirect("/product/{$p->slug}")->assertStatus(301);
+        $this->get("/public/product/{$p->slug}/375")->assertRedirect("/lp/{$p->slug}")->assertStatus(301);
+        $this->get("/product/{$p->slug}")->assertRedirect("/lp/{$p->slug}")->assertStatus(301);
     }
 
     public function test_admin_requires_login_and_invoices_render(): void

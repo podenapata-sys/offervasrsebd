@@ -30,9 +30,10 @@ class StaticExportTest extends TestCase
         $this->assertFileDoesNotExist("$dir/CNAME", 'no CNAME for a github.io address');
 
         $home = File::get("$dir/index.html");
-        $this->assertStringContainsString('https://shop.example.github.io/store/product/'.$p->slug, $home);
+        $this->assertStringContainsString('https://shop.example.github.io/store/lp/'.$p->slug, $home);
+        $this->assertStringNotContainsString('/store/product/', $home, 'cards link straight to the landing page');
         $this->assertStringNotContainsString('Hidden', $home);
-        $this->assertStringContainsString('data-ov-add', $home);
+        $this->assertStringContainsString('location.replace("https://shop.example.github.io/store/lp/'.$p->slug, File::get("$dir/product/{$p->slug}.html"));
 
         $catalog = json_decode(File::get("$dir/catalog.json"), true);
         $this->assertCount(1, $catalog['products']);

@@ -88,10 +88,10 @@ class ExportSite extends Command
             $paths[] = '/category/'.$c->slug;
         }
         foreach (Product::active()->get() as $p) {
-            $paths[] = '/product/'.$p->slug;
-            if ($p->lp_enabled) {
-                $paths[] = '/lp/'.$p->slug;
-            }
+            $paths[] = '/lp/'.$p->slug;
+            // GitHub Pages cannot send a real redirect: old product links get a page that forwards to the landing page
+            $to = e(route('landing.show', $p));
+            $this->write('/product/'.$p->slug, "<!doctype html><meta charset=\"utf-8\"><title>{$p->name}</title><link rel=\"canonical\" href=\"{$to}\"><meta http-equiv=\"refresh\" content=\"0; url={$to}\"><script>location.replace(\"{$to}\" + location.hash)</script><a href=\"{$to}\">{$p->name}</a>");
         }
         foreach (Page::where('is_active', true)->get() as $p) {
             $paths[] = '/page/'.$p->slug;
@@ -167,7 +167,7 @@ class ExportSite extends Command
             'products' => $products->map(fn (Product $p) => [
                 'id' => $p->id,
                 'name' => $p->name,
-                'url' => route('product.show', $p),
+                'url' => route('landing.show', $p),
                 'image' => $p->image_url,
                 'category' => $p->category?->name,
                 'price' => (int) $p->price,

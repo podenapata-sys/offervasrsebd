@@ -14,7 +14,7 @@ class EditProduct extends EditRecord
     {
         return [
             Actions\Action::make('view')->label('View in store')->icon('heroicon-o-eye')->color('gray')
-                ->url(fn () => route('product.show', $this->record), shouldOpenInNewTab: true),
+                ->url(fn () => route('landing.show', $this->record), shouldOpenInNewTab: true),
             Actions\Action::make('landing')->label('Landing page')->icon('heroicon-o-megaphone')->color('gray')
                 ->url(fn () => route('landing.show', $this->record), shouldOpenInNewTab: true),
             Actions\DeleteAction::make(),

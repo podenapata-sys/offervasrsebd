@@ -18,7 +18,7 @@
                         <div class="d-flex gap-3 align-items-center p-3 {{ ! $loop->last ? 'border-bottom' : '' }}">
                             <img src="{{ $l['image'] }}" alt="" width="76" height="76" class="rounded-3 flex-none" style="object-fit: cover; background: var(--ov-ice)">
                             <div class="flex-grow-1 min-w-0">
-                                <a href="{{ route('product.show', $l['product']) }}" class="fw-semibold text-body d-block">{{ $l['name'] }}</a>
+                                <a href="{{ route('landing.show', $l['product']) }}" class="fw-semibold text-body d-block">{{ $l['name'] }}</a>
                                 <div class="price font-en small"><span class="now fs-6">৳{{ number_format($l['unit_price']) }}</span>@if ($l['old_price'] > $l['unit_price'])<span class="was">৳{{ number_format($l['old_price']) }}</span>@endif</div>
                                 @if ($l['free_delivery'])<small class="text-success"><i class="bi bi-truck"></i> ফ্রি ডেলিভারি</small>@endif
                             </div>

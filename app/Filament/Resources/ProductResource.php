@@ -35,7 +35,7 @@ class ProductResource extends Resource
                                 Forms\Components\TextInput::make('name')->required()->maxLength(255)
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(fn ($state, Forms\Set $set, ?Product $record) => $record?->exists ? null : $set('slug', Str::slug($state))),
-                                Forms\Components\TextInput::make('slug')->helperText('URL: /product/{slug}. Leave empty to generate.')
+                                Forms\Components\TextInput::make('slug')->helperText('URL: /lp/{slug}. Leave empty to generate.')
                                     ->unique(ignoreRecord: true)->maxLength(255),
                                 Forms\Components\Textarea::make('short_description')->rows(2)
                                     ->helperText('One or two lines shown under the price.'),
@@ -173,7 +173,7 @@ class ProductResource extends Resource
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\EditAction::make(),
                     Tables\Actions\Action::make('view')->label('View in store')->icon('heroicon-o-eye')
-                        ->url(fn (Product $r) => route('product.show', $r), shouldOpenInNewTab: true),
+                        ->url(fn (Product $r) => route('landing.show', $r), shouldOpenInNewTab: true),
                     Tables\Actions\Action::make('landing')->label('Landing page')->icon('heroicon-o-megaphone')
                         ->url(fn (Product $r) => route('landing.show', $r), shouldOpenInNewTab: true),
                     Tables\Actions\ReplicateAction::make()

@@ -32,6 +32,6 @@ Route::match(['get', 'post'], '/track-order', [CheckoutController::class, 'track
 
 Route::get('/admin/invoices', InvoiceController::class)->middleware('auth')->name('admin.invoices');
 
-// Keep old links (Facebook posts, ads, Google) working: /public/product/{slug}/{id} → /product/{slug}
-Route::get('/public/product/{slug}/{id?}', fn (string $slug) => redirect()->route('product.show', $slug, 301));
+// Keep old links (Facebook posts, ads, Google) working: /public/product/{slug}/{id} → /lp/{slug}
+Route::get('/public/product/{slug}/{id?}', fn (string $slug) => redirect()->route('landing.show', $slug, 301));
 Route::get('/public/{path?}', fn (?string $path = null) => redirect('/'.($path ?? ''), 301))->where('path', '.*');

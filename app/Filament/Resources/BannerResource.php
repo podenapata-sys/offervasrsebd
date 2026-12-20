@@ -22,7 +22,7 @@ class BannerResource extends Resource
     {
         return $form->schema([
             Forms\Components\TextInput::make('title')->helperText('For your reference and image alt text.'),
-            Forms\Components\TextInput::make('link')->placeholder('/product/... or /category/...'),
+            Forms\Components\TextInput::make('link')->placeholder('/lp/... or /category/...'),
             Forms\Components\FileUpload::make('image')->label('Desktop image (1600×560)')->image()->directory('banners')->required()->maxSize(3072)->columnSpanFull(),
             Forms\Components\FileUpload::make('mobile_image')->label('Mobile image (optional, 800×600)')->image()->directory('banners')->maxSize(2048)->columnSpanFull(),
             Forms\Components\TextInput::make('sort_order')->numeric()->default(0),

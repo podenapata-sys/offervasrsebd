@@ -362,8 +362,7 @@
                         <a class="name" href="${esc(p.url)}">${esc(p.name)}</a>
                         <div class="price font-en"><span class="now">${fmt(p.price)}</span>${off ? `<span class="was">${fmt(p.old_price)}</span>` : ''}</div>
                         <div class="actions">
-                            <form data-ov-add="${p.id}"><input type="hidden" name="buy_now" value="1"><button class="btn btn-ov w-100"><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</button></form>
-                            <a class="btn btn-ov-outline w-100" href="${esc(p.url)}">বিস্তারিত দেখুন</a>
+                            <a class="btn btn-ov w-100" href="${esc(p.url)}#order"><i class="bi bi-bag-check-fill"></i> অর্ডার করুন</a>
                         </div>
                     </div></div>`;
             }).join('');
@@ -371,10 +370,10 @@
     }
 
     if (page.includes('ov-page-404')) {
-        // Old Quick Shop links: /public/product/{slug}/{id} → /product/{slug}
+        // Old Quick Shop links: /public/product/{slug}/{id} → /lp/{slug}
         const path = location.pathname.replace(new URL(BASE + '/').pathname, '/');
         const m = path.match(/^\/public\/product\/([^/]+)/);
-        if (m) location.replace(BASE + '/product/' + m[1]);
+        if (m) location.replace(BASE + '/lp/' + m[1]);
         else if (path.startsWith('/public')) location.replace(BASE + (path.slice(7) || '/'));
     }
 

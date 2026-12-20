@@ -80,20 +80,12 @@ class StoreController extends Controller
         ]);
     }
 
+    /** Every product sells from its landing page; old product links forward there. */
     public function product(Product $product)
     {
         abort_unless($product->is_active, 404);
-        $product->increment('views');
-        $product->load('offers', 'category');
 
-        $related = Product::active()->whereKeyNot($product->id)
-            ->when($product->category_id, fn ($q) => $q->where('category_id', $product->category_id))
-            ->inRandomOrder()->take(8)->get();
-        if ($related->count() < 4) {
-            $related = $related->merge(Product::active()->whereKeyNot($product->id)->where('is_featured', true)->take(8 - $related->count())->get());
-        }
-
-        return view('store.product', compact('product', 'related'));
+        return redirect()->route('landing.show', $product, 301);
     }
 
     public function page(Page $page)
@@ -107,7 +99,7 @@ class StoreController extends Controller
     {
         $urls = collect([route('home'), route('products'), route('hot-deals')])
             ->merge(Category::active()->withLiveProducts()->get()->map(fn ($c) => route('category.show', $c)))
-            ->merge(Product::active()->get(['slug'])->map(fn ($p) => route('product.show', $p)))
+            ->merge(Product::active()->get(['slug'])->map(fn ($p) => route('landing.show', $p)))
             ->merge(Page::where('is_active', true)->get(['slug'])->map(fn ($p) => route('page.show', $p)));
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
