@@ -32,7 +32,7 @@ class Setting extends Model
         'nagad_number' => '',
         'enable_bkash' => '1',
         'enable_nagad' => '0',
-        'facebook_pixel_id' => '2431503200590045',
+        'facebook_pixel_id' => '1040461225782630,2431503200590045',
         'facebook_domain_verification' => '6lzpam5uubaghgkba5u2dn1lryh0ln',
         'gtm_id' => '',
         'footer_about' => 'বাংলাদেশের সেরা অনলাইন শপিং অভিজ্ঞতা নিশ্চিত করতে আমরা বদ্ধপরিকর। সাশ্রয়ী মূল্যে মানসম্মত পণ্য এবং দ্রুত ডেলিভারি।',
