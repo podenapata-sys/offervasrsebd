@@ -37,7 +37,7 @@ class LineupSeeder extends Seeder
         $bag = Product::where('sku', 'QS-372')->first();
         if ($bag) {
             $bag->forceFill([
-                'price' => 490, 'old_price' => 790,
+                'price' => 390, 'old_price' => 690,
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30,
                 'image' => $this->image('catbag-all-v2.webp', 'products/catbag-all-v2.webp'),
                 'lp_cover' => $this->image('catbag-cover.webp', 'covers/catbag-cover.webp'),
@@ -56,10 +56,10 @@ class LineupSeeder extends Seeder
                 ],
             ])->save();
             $this->syncOffers($bag, [
-                ['label' => '১ পিস', 'quantity' => 1, 'price' => 490, 'old_price' => 790, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
-                ['label' => '২ পিস', 'quantity' => 2, 'price' => 890, 'old_price' => 1580, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
-                ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1250, 'old_price' => 2370, 'free_delivery' => true, 'sort_order' => 3],
-                ['label' => '৪ পিস', 'quantity' => 4, 'price' => 1650, 'old_price' => 3160, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 4],
+                ['label' => '১ পিস', 'quantity' => 1, 'price' => 390, 'old_price' => 690, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
+                ['label' => '২ পিস', 'quantity' => 2, 'price' => 750, 'old_price' => 1380, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
+                ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1100, 'old_price' => 2070, 'free_delivery' => true, 'sort_order' => 3],
+                ['label' => '৪ পিস', 'quantity' => 4, 'price' => 1450, 'old_price' => 2760, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 4],
             ]);
         }
 
