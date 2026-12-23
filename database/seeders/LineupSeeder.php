@@ -69,8 +69,8 @@ class LineupSeeder extends Seeder
             $hood->forceFill([
                 'name' => '3-in-1 Winter Hood (মাস্ক + হুড + স্কার্ফ)',
                 'slug' => '3-in-1-winter-hood',
-                'price' => 390,
-                'old_price' => 690,
+                'price' => 290,
+                'old_price' => 590,
                 'image' => $this->image('hood-both-v2.webp', 'products/hood-both-v2.webp'),
                 'lp_spec_image' => $this->image('hood-specs.webp', 'specs/hood-specs.webp'),
                 'lp_cover' => $this->image('hood-cover.webp', 'covers/hood-cover.webp'),
@@ -106,10 +106,10 @@ class LineupSeeder extends Seeder
                 'lp_faqs' => $faqs,
             ])->save();
             $this->syncOffers($hood, [
-                ['label' => '১ পিস', 'quantity' => 1, 'price' => 390, 'old_price' => 690, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
-                ['label' => '২ পিস', 'quantity' => 2, 'price' => 750, 'old_price' => 1380, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
-                ['label' => '৩ পিস', 'quantity' => 3, 'price' => 1100, 'old_price' => 2070, 'free_delivery' => true, 'sort_order' => 3],
-                ['label' => '৪ পিস', 'quantity' => 4, 'price' => 1450, 'old_price' => 2760, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 4],
+                ['label' => '১ পিস', 'quantity' => 1, 'price' => 290, 'old_price' => 590, 'free_delivery' => false, 'is_default' => true, 'sort_order' => 1],
+                ['label' => '২ পিস', 'quantity' => 2, 'price' => 550, 'old_price' => 1180, 'free_delivery' => true, 'badge' => 'জনপ্রিয়', 'sort_order' => 2],
+                ['label' => '৩ পিস', 'quantity' => 3, 'price' => 800, 'old_price' => 1770, 'free_delivery' => true, 'sort_order' => 3],
+                ['label' => '৪ পিস', 'quantity' => 4, 'price' => 1050, 'old_price' => 2360, 'free_delivery' => true, 'badge' => 'সেরা সাশ্রয়', 'sort_order' => 4],
             ]);
         }
 
