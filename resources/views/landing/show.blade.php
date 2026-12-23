@@ -146,6 +146,7 @@
                                 </label>
                             @endforeach
                         </div>
+                        <button type="button" class="lp-upsell d-none" id="lp-upsell"><i class="bi bi-gift-fill"></i> <span></span> <b>নিন <i class="bi bi-arrow-right"></i></b></button>
 
                         @if ($colors)
                             <div class="lp-colors" id="lp-colors">
@@ -418,7 +419,27 @@ ovTrack('ViewContent', { content_ids: ['{{ $product->id }}'], content_name: @jso
         document.getElementById('lp-sum-label').textContent = o.dataset.label;
         form.querySelectorAll('.ov-zone input').forEach(r => r.nextElementSibling.querySelector('small').textContent = free ? 'ফ্রি' : (r.dataset.shipping > 0 ? fmt(+r.dataset.shipping) : 'ফ্রি'));
         paintColors();
+        upsell(sub + ship);
+        document.querySelectorAll('.lp-total-chip').forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
         return sub + ship;
+    }
+    // "Add ৳X more for one more piece + free delivery" nudge while a single piece is chosen
+    const upBtn = document.getElementById('lp-upsell');
+    let upTarget = null;
+    function upsell(total) {
+        const o = offer();
+        upTarget = [...form.querySelectorAll('input[name=offer_id]')].find(r => r.dataset.free === '1' && +r.dataset.pieces === pieces() + 1);
+        const show = upTarget && o.dataset.free !== '1';
+        upBtn.classList.toggle('d-none', !show);
+        if (show) upBtn.querySelector('span').textContent = 'আর মাত্র ' + fmt(+upTarget.dataset.price - total).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) + ' দিলে ' + bn(+upTarget.dataset.pieces) + 'টা + ফ্রি ডেলিভারি';
+    }
+    upBtn.addEventListener('click', () => { if (upTarget) { upTarget.checked = true; upTarget.dispatchEvent(new Event('change', { bubbles: true })); upTarget.closest('.lp-offer').animate([{ transform: 'scale(.97)' }, { transform: 'scale(1)' }], { duration: 250 }); } });
+
+    // Fade sections in as they scroll into view
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const els = document.querySelectorAll('.lp-intro, .lp-section h2, .lp-section .col-6, .lp-steps li, .lp-specs-img, .lp-specs, .accordion-item');
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el, i) => { el.classList.add('lp-rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
     }
     form.querySelectorAll('input[name=offer_id]').forEach(r => r.addEventListener('change', () => { fitColors(); recalc(); }));
     form.addEventListener('change', recalc);
