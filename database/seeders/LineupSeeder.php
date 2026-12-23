@@ -39,7 +39,7 @@ class LineupSeeder extends Seeder
             $bag->forceFill([
                 'price' => 390, 'old_price' => 690,
                 'is_active' => true, 'is_featured' => true, 'is_hot_deal' => true, 'sort_order' => 30,
-                'image' => $this->image('catbag-all-v2.webp', 'products/catbag-all-v2.webp'),
+                'image' => $this->image('catbag-all-v3.webp', 'products/catbag-all-v3.webp'),
                 'lp_cover' => $this->image('catbag-bg.webp', 'covers/catbag-bg.webp'),
                 'lp_cover_mobile' => $this->image('catbag-bg-m.webp', 'covers/catbag-bg-m.webp'),
                 'lp_cover_float' => $this->image('catbag-cats.webp', 'covers/catbag-cats.webp'),
@@ -47,14 +47,14 @@ class LineupSeeder extends Seeder
                 'lp_cover_text' => true,
                 'lp_spec_image' => $this->image('catbag-specs.webp', 'specs/catbag-specs.webp'),
                 'gallery' => [
-                    $this->image('catbag-pink-v2.webp', 'products/catbag-pink-v2.webp'),
-                    $this->image('catbag-cyan-v2.webp', 'products/catbag-cyan-v2.webp'),
-                    $this->image('catbag-yellow-v2.webp', 'products/catbag-yellow-v2.webp'),
+                    $this->image('catbag-pink-v3.webp', 'products/catbag-pink-v3.webp'),
+                    $this->image('catbag-cyan-v3.webp', 'products/catbag-cyan-v3.webp'),
+                    $this->image('catbag-yellow-v3.webp', 'products/catbag-yellow-v3.webp'),
                 ],
                 'colors' => [
-                    ['name' => 'পিংক', 'hex' => '#ff7eb6', 'image' => 'products/catbag-pink-v2.webp'],
-                    ['name' => 'সায়ান', 'hex' => '#22c4f0', 'image' => 'products/catbag-cyan-v2.webp'],
-                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow-v2.webp'],
+                    ['name' => 'পিংক', 'hex' => '#ff7eb6', 'image' => 'products/catbag-pink-v3.webp'],
+                    ['name' => 'সায়ান', 'hex' => '#22c4f0', 'image' => 'products/catbag-cyan-v3.webp'],
+                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow-v3.webp'],
                 ],
             ])->save();
             $this->syncOffers($bag, [
