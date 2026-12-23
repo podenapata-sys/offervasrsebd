@@ -49,12 +49,12 @@ class LineupSeeder extends Seeder
                 'gallery' => [
                     $this->image('catbag-pink-v3.webp', 'products/catbag-pink-v3.webp'),
                     $this->image('catbag-cyan-v3.webp', 'products/catbag-cyan-v3.webp'),
-                    $this->image('catbag-yellow-v3.webp', 'products/catbag-yellow-v3.webp'),
+                    $this->image('catbag-yellow-v4.webp', 'products/catbag-yellow-v4.webp'),
                 ],
                 'colors' => [
                     ['name' => 'পিংক', 'hex' => '#ff7eb6', 'image' => 'products/catbag-pink-v3.webp'],
                     ['name' => 'সায়ান', 'hex' => '#22c4f0', 'image' => 'products/catbag-cyan-v3.webp'],
-                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow-v3.webp'],
+                    ['name' => 'হলুদ', 'hex' => '#ffd43b', 'image' => 'products/catbag-yellow-v4.webp'],
                 ],
             ])->save();
             $this->syncOffers($bag, [

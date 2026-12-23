@@ -329,14 +329,12 @@
 /* Cats float gently */
 .lp-cover-photo picture { display: block; animation: lp-float 4.5s ease-in-out infinite; }
 .lp-photos .main img { animation: lp-float-sm 4s ease-in-out infinite; }
-.lp-offer img { animation: lp-float-sm 3.6s ease-in-out infinite; }
-.lp-offer:nth-child(2) img { animation-delay: -.9s; } .lp-offer:nth-child(3) img { animation-delay: -1.8s; } .lp-offer:nth-child(4) img { animation-delay: -2.7s; }
 @keyframes lp-float { 0%, 100% { transform: translateY(0) scale(1.04); } 50% { transform: translateY(-9px) scale(1.04); } }
 @keyframes lp-float-sm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
 @media (prefers-reduced-motion: reduce) {
     .lp-cta::after, .lp-btn-call::after, .lp-btn-call-pill::after, .lp-call-round::after, .lp-upsell b::after { animation: none; display: none; }
-    .lp-cover-photo picture, .lp-photos .main img, .lp-offer img { animation: none; }
+    .lp-cover-photo picture, .lp-photos .main img { animation: none; }
 }
 
 /* Layered cover: background stays still, the product layer floats slowly */
