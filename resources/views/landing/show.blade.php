@@ -52,11 +52,17 @@
     <div class="container-lg">
         @if ($product->lp_cover)
             @php $ver = fn ($f) => ($path = \Illuminate\Support\Facades\Storage::disk('public')->path($f)) && is_file($path) ? '?v=' . substr(md5_file($path), 0, 8) : ''; @endphp
-            <div class="lp-cover-photo">
+            <div class="lp-cover-photo{{ $product->lp_cover_float ? ' has-float' : '' }}">
                 <picture>
                     @if ($product->lp_cover_mobile)<source media="(max-width: 767.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_mobile) }}{{ $ver($product->lp_cover_mobile) }}">@endif
                     <img src="{{ \App\Models\Product::url($product->lp_cover) }}{{ $ver($product->lp_cover) }}" alt="{{ $product->lp_headline ?: $product->name }}" width="1600" height="780">
                 </picture>
+                @if ($product->lp_cover_float)
+                    <picture class="lp-cover-float" aria-hidden="true">
+                        @if ($product->lp_cover_float_mobile)<source media="(max-width: 767.98px)" srcset="{{ \App\Models\Product::url($product->lp_cover_float_mobile) }}{{ $ver($product->lp_cover_float_mobile) }}">@endif
+                        <img src="{{ \App\Models\Product::url($product->lp_cover_float) }}{{ $ver($product->lp_cover_float) }}" alt="" width="1600" height="780">
+                    </picture>
+                @endif
                 @if ($product->lp_cover_text)
                     <div class="lp-cover-text">
                         <span class="tag"><i class="bi bi-fire"></i> আজকের স্পেশাল অফার</span>

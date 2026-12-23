@@ -338,3 +338,16 @@
     .lp-cta::after, .lp-btn-call::after, .lp-btn-call-pill::after, .lp-call-round::after, .lp-upsell b::after { animation: none; display: none; }
     .lp-cover-photo picture, .lp-photos .main img, .lp-offer img { animation: none; }
 }
+
+/* Layered cover: background stays still, the product layer floats slowly */
+.lp-cover-photo.has-float > picture:first-child { animation: none; }
+.lp-cover-photo .lp-cover-float { position: absolute; left: 0; right: 0; top: 0; display: block; pointer-events: none; animation: lp-float-cats 5.5s ease-in-out infinite; will-change: transform; }
+.lp-cover .lp-cover-photo .lp-cover-float img { display: block; width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; filter: drop-shadow(0 14px 14px rgba(6, 42, 71, .14)); }
+@keyframes lp-float-cats { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (max-width: 767.98px) { @keyframes lp-float-cats { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } } }
+@media (prefers-reduced-motion: reduce) { .lp-cover-photo .lp-cover-float { animation: none; } }
+@media (min-width: 768px) {
+    .lp-cover-photo .lp-cover-float { transform-origin: 98% 55%; animation-name: lp-float-cats-d; }
+    @keyframes lp-float-cats-d { 0%, 100% { transform: scale(.9) translateY(0); } 50% { transform: scale(.9) translateY(-13px); } }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) { .lp-cover-photo .lp-cover-float { animation: none; transform: scale(.9); } }
