@@ -81,6 +81,7 @@ class LineupSeeder extends Seeder
                 'gallery' => [
                     $this->image('hood-black-girl-v3.webp', 'products/hood-black-girl-v3.webp'),
                     $this->image('hood-black-side-v3.webp', 'products/hood-black-side-v3.webp'),
+                    $this->image('hood-black-flat-v3.webp', 'products/hood-black-flat-v3.webp'),
                 ],
                 'colors' => [
                     ['name' => 'কালো', 'hex' => '#1b1f24', 'image' => 'products/hood-black-front-v3.webp'],
