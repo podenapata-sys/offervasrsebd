@@ -349,3 +349,14 @@
     @keyframes lp-float-cats-d { 0%, 100% { transform: scale(.9) translateY(0); } 50% { transform: scale(.9) translateY(-13px); } }
 }
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) { .lp-cover-photo .lp-cover-float { animation: none; transform: scale(.9); } }
+
+/* Full-scene covers: the photo fills the card, the offer text sits under it */
+.lp-cover-photo:not(.has-float) { background: linear-gradient(180deg, #fff 0%, #eaf7fe 100%); }
+.lp-cover-photo:not(.has-float) > picture:first-child { animation: none; }
+@media (min-width: 768px) {
+    .lp-cover-photo:not(.has-float) .lp-cover-text { position: static; width: auto; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "tag cta" "h cta" "sub cta"; align-items: center; column-gap: 2rem; padding: 1.3rem 2rem 1.5rem; }
+    .lp-cover-photo:not(.has-float) .lp-cover-text .tag { grid-area: tag; justify-self: start; font-size: .9rem; }
+    .lp-cover-photo:not(.has-float) .lp-cover-text .h { grid-area: h; font-size: clamp(1.6rem, 2.6vw, 2.4rem); margin: .5rem 0 .4rem; }
+    .lp-cover-photo:not(.has-float) .lp-cover-text .sub { grid-area: sub; flex-direction: row; gap: .2rem 1.4rem; font-size: 1.05rem; }
+    .lp-cover-photo:not(.has-float) .lp-cover-text .lp-cta { grid-area: cta; display: inline-flex; margin: 0; font-size: 1.15rem; padding: .85rem 1rem .85rem 1.6rem; }
+}
